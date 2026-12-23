@@ -1,6 +1,7 @@
 import React from "react";
 import { Zap, ShieldCheck, Smartphone, Send, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { STORE } from "@/config/store";
 
 export const StoreAssurances: React.FC = () => {
   return (
@@ -13,7 +14,7 @@ export const StoreAssurances: React.FC = () => {
             <Zap className="w-5 h-5" />
           </div>
           <h3 className="font-display font-bold text-sm text-white tracking-wide mb-1 flex items-center gap-1.5">
-            Instant Auto Delivery
+            Instant auto delivery
           </h3>
           <p className="text-xs text-muted-foreground leading-relaxed">
             Direct real-time key and voucher fulfillment to your Customer
@@ -28,7 +29,7 @@ export const StoreAssurances: React.FC = () => {
             <ShieldCheck className="w-5 h-5" />
           </div>
           <h3 className="font-display font-bold text-sm text-white tracking-wide mb-1">
-            100% Verified Valid Codes
+            100% verified valid codes
           </h3>
           <p className="text-xs text-muted-foreground leading-relaxed">
             Wholesale distributor authenticated licenses backed by a
@@ -43,7 +44,7 @@ export const StoreAssurances: React.FC = () => {
             <Smartphone className="w-5 h-5" />
           </div>
           <h3 className="font-display font-bold text-sm text-white tracking-wide mb-1">
-            bKash Exclusive Checkout
+            bKash exclusive checkout
           </h3>
           <p className="text-xs text-muted-foreground leading-relaxed">
             Safe, zero-hassle local payments via bKash Send Money with instant
@@ -58,19 +59,19 @@ export const StoreAssurances: React.FC = () => {
             <Send className="w-5 h-5 rotate-45" />
           </div>
           <h3 className="font-display font-bold text-sm text-white tracking-wide mb-1">
-            24/7 Telegram Concierge
+            24/7 Telegram concierge
           </h3>
           <p className="text-xs text-muted-foreground leading-relaxed mb-2">
             Direct chat for order status updates, game requests, and live
-            support at @retrochanbot.
+            support on Telegram.
           </p>
           <a
-            href="https://t.me/retrochanbot"
+            href={STORE.supportTelegramUrl || "/orders"}
             target="_blank"
             rel="noopener noreferrer"
             className="text-[11px] text-cyan-400 hover:text-cyan-300 font-medium inline-flex items-center gap-1 group-hover:underline"
           >
-            <span>Open Telegram Bot</span>
+            <span>Open Telegram bot</span>
             <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
           </a>
         </div>

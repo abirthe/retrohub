@@ -20,3 +20,11 @@ export const corsHeaders = {
 };
 
 export const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY") || "";
+
+// The business running the store. Set these as function secrets (see docs/); nothing seller-specific is built in.
+export const SITE_URL = (Deno.env.get("SITE_URL") || "").replace(/\/$/, "");
+export const SITE_HOST = SITE_URL.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+export const STORE_NAME = Deno.env.get("STORE_NAME") || "RetroHub";
+/** The support bot's name in its replies, e.g. "Mia" or "Pixel Vault Support". */
+export const BOT_NAME = Deno.env.get("SUPPORT_BOT_NAME") || "Retro Chan";
+export const BKASH_NUMBER = Deno.env.get("BKASH_NUMBER") || "";

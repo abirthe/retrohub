@@ -2,13 +2,12 @@
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "./types";
 
-const SUPABASE_URL =
-  import.meta.env.VITE_SUPABASE_URL ||
-  "https://ejglirzvcsshsmnmvxvv.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY =
+// Set these in .env (see .env.example). There is no built-in project: every store uses its own.
+const SUPABASE_URL: string = import.meta.env.VITE_SUPABASE_URL || "";
+const SUPABASE_PUBLISHABLE_KEY: string =
   import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
   import.meta.env.VITE_SUPABASE_ANON_KEY ||
-  "sb_publishable_fcrxfiKh0OQeS5y9xONqsg_NE27fwVi";
+  "";
 
 import { logger } from "@/lib/logger";
 
@@ -22,8 +21,9 @@ if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
 // import { supabase } from "@/integrations/supabase/client";
 
 export const supabase = createClient<Database>(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY,
+  // A placeholder keeps the app loading (with a warning) until the variables are set.
+  SUPABASE_URL || "https://project-not-configured.supabase.co",
+  SUPABASE_PUBLISHABLE_KEY || "not-configured",
   {
     auth: {
       storage: localStorage,

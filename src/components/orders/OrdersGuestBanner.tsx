@@ -19,7 +19,7 @@ export function OrdersGuestBanner({ onSignIn }: OrdersGuestBannerProps) {
         onClick={onSignIn}
         className="gradient-primary font-display text-xs tracking-wider shadow-lg shadow-primary/20"
       >
-        Sign In with Google
+        Sign in with Google
       </Button>
     </Card>
   );

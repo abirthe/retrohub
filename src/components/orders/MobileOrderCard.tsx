@@ -70,7 +70,7 @@ export const MobileOrderCard = ({
               #{order.id.slice(0, 8)}
             </span>
             <span className="text-[10px] text-primary/70 font-sans">
-              • Instant Delivery
+              • Instant delivery
             </span>
           </div>
         </div>

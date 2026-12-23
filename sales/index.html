@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RetroHub: a store for game keys, top-ups and gift cards, under your own name</title>
+<meta name="description" content="RetroHub is the source code of a digital-goods store: game keys, top-ups, gift cards and subscriptions, with mobile-wallet checkout (bKash ready, any reference-based wallet works the same way), payment checks, order tracking, an admin dashboard and Telegram support bots. Rename it in one setting and run it on your own Supabase project.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RetroHub: your own store for game keys and top-ups">
+<meta property="og:description" content="bKash checkout, payment checks, order tracking, admin dashboard and Telegram bots. Rename it in one setting. Source code, one-time licence.">
+<meta property="og:image" content="img/store.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F1220'/%3E%3Cpath d='M7 12h18v10H7zM11 12V9h10v3' stroke='%232EE6D6' stroke-width='2.4' fill='none'/%3E%3Ccircle cx='16' cy='17' r='2' fill='%23FF4F8B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="config.js" defer></script>
+<script src="demo.js" defer></script>
+<script src="pricing.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="mark" href="#top"><span class="chip" aria-hidden="true"></span>RetroHub</a>
+  <nav aria-label="Sections"><a href="#demo">Try a sale</a><a href="#inside">What's inside</a><a href="#get">Get it</a><a href="#faq">Questions</a></nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap">
+      <h1>Sell game keys and top-ups under your own name.</h1>
+      <p class="lead">RetroHub is the source code of a digital-goods store: catalogue, bKash checkout, payment checks, order tracking, an admin dashboard and Telegram bots for support. Change one setting and it carries your store's name everywhere.</p>
+      <p class="cta"><a class="btn go" href="#get">See prices</a><a class="btn ghost" data-seller-link="liveDemoUrl" href="#get" target="_blank">Open the live demo store</a></p>
+    </div>
+  </section>
+
+  <section class="demo" id="demo" aria-labelledby="demo-title">
+    <div class="wrap demo-grid">
+      <form class="settings" id="settings" aria-labelledby="demo-title">
+        <h2 id="demo-title">Make it yours, then sell something</h2>
+        <p class="sub">These are the same settings the real store reads from its environment.</p>
+        <label for="s-name">Store name <span class="env">VITE_STORE_NAME</span></label>
+        <input id="s-name" value="Pixel Vault" maxlength="24" autocomplete="off">
+        <label for="s-fee">bKash fee you pass on, % <span class="env">VITE_BKASH_FEE_PERCENT</span></label>
+        <input id="s-fee" type="number" min="0" max="5" step="0.5" value="1" inputmode="decimal">
+        <p class="lbl" id="accent-label">Accent colour</p>
+        <div class="swatches" id="swatches" role="radiogroup" aria-labelledby="accent-label">
+          <button type="button" role="radio" aria-checked="true" data-accent="#2EE6D6" style="--c:#2EE6D6"><span class="sr">Cyan</span></button>
+          <button type="button" role="radio" aria-checked="false" data-accent="#FF4F8B" style="--c:#FF4F8B"><span class="sr">Pink</span></button>
+          <button type="button" role="radio" aria-checked="false" data-accent="#FFC53D" style="--c:#FFC53D"><span class="sr">Gold</span></button>
+          <button type="button" role="radio" aria-checked="false" data-accent="#8C7CFF" style="--c:#8C7CFF"><span class="sr">Violet</span></button>
+        </div>
+        <p class="note">The real store also reads its support email, Telegram handle, bKash number and legal name the same way.</p>
+      </form>
+
+      <div class="device" id="device" aria-live="polite">
+        <div class="shop-bar"><span class="wm" id="wm"><b>Pixel</b><i>Vault</i></span><span class="cart" id="cart-count" aria-label="Items in cart">0</span></div>
+
+        <div class="screen" id="screen-shop">
+          <p class="shop-title">Pick something to buy</p>
+          <ul class="items" id="items"></ul>
+        </div>
+
+        <div class="screen" id="screen-pay" hidden>
+          <p class="shop-title">Pay with bKash</p>
+          <div class="bill" id="bill"></div>
+          <ol class="howpay"><li>Send Money to <b id="pay-number">01XXXXXXXXX</b></li><li>Copy the transaction ID from the bKash SMS</li><li>Paste it here before the timer ends</li></ol>
+          <label class="tlabel" for="trx">bKash transaction ID</label>
+          <input id="trx" autocomplete="off" placeholder="e.g. 9FA21KD7QX" maxlength="12">
+          <p class="err" id="trx-err" role="alert"></p>
+          <div class="row"><button type="button" class="btn go" id="submit-trx">Submit payment</button><button type="button" class="btn ghost" id="back">Back</button></div>
+        </div>
+
+        <div class="screen" id="screen-wait" hidden>
+          <p class="shop-title">Order <span id="order-id"></span></p>
+          <p class="status wait" id="wait-status">Waiting for payment check</p>
+          <p class="small">The admin sees the transaction ID in the dashboard and in Telegram, checks it against the bKash statement and approves it.</p>
+          <button type="button" class="btn admin" id="verify">Act as admin: approve payment</button>
+        </div>
+
+        <div class="screen" id="screen-done" hidden>
+          <p class="shop-title">Order <span id="order-id-2"></span></p>
+          <p class="status ok">Delivered</p>
+          <p class="small">The code appears on the order page and in the email receipt.</p>
+          <p class="key" id="key"></p>
+          <button type="button" class="btn ghost" id="again">Sell another</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="inside">
+    <div class="wrap">
+      <h2>What's inside</h2>
+      <div class="grid3">
+        <article><h3>The shop</h3><p>Catalogue with categories and search, top-ups, gift cards, subscriptions, rentals, custom orders and a cart. Works on phones.</p></article>
+        <article><h3>Checkout and payments</h3><p>bKash with transaction-ID checks and a payment timer, or a card gateway you connect. Orders that run out of time expire on their own.</p></article>
+        <article><h3>Orders and delivery</h3><p>Customers track each order and see their codes; receipts go by email.</p></article>
+        <article><h3>Admin dashboard</h3><p>Approve payments, deliver codes, manage products, prices and custom orders.</p></article>
+        <article><h3>Telegram bots</h3><p>One bot answers customers about their orders; one alerts you to new payments so you can approve from your phone.</p></article>
+        <article><h3>Your brand</h3><p>Name, legal name, support contacts and bKash number come from settings. No code changes to rebrand.</p></article>
+      </div>
+      <figure class="shot">
+        <img src="img/store.jpg" alt="The store's home page, renamed Pixel Vault: a Game keys and top-ups headline, four promises about delivery and checkout, and the catalogue search with category filters" width="925" height="578" loading="lazy">
+        <figcaption>The store renamed to “Pixel Vault” with one setting. Your products replace the empty catalogue.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap two">
+      <div>
+        <h2>Built to hand over</h2>
+        <ul class="facts">
+          <li>React, TypeScript, Tailwind and Supabase; edge functions for email and bots</li>
+          <li>More than 60 automated tests, with lint and type checks in CI</li>
+          <li>Deploys to Cloudflare Workers; a setup guide walks through each step</li>
+        </ul>
+      </div>
+      <div>
+        <h2>What you need</h2>
+        <ul class="facts">
+          <li>A Supabase project and a Cloudflare account</li>
+          <li>A bKash number for payments; Telegram bots and an email sender are optional</li>
+          <li>The right to sell every product and use every image you list</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seller spot: links and price come from config.js. Nothing here is hard-coded. -->
+  <section class="band" id="get">
+    <div class="wrap get">
+      <div>
+        <h2>Pick a licence</h2>
+        <p class="lead">Self-hosted store source code with a one-time price and no fee per sale. Each licence runs one deployment on your own Supabase project: your store, or one client's.</p>
+      </div>
+      <div class="price-card" data-single-price>
+        <p class="price" data-seller-text="price"></p>
+        <p class="price-note" data-seller-text="priceNote"></p>
+        <p class="cta"><a class="btn go" data-seller-link="buyUrl" href="#get">Buy the licence</a><a class="btn ghost" data-seller-link="contactUrl" href="#get">Ask a question</a><a class="btn ghost" data-seller-link="liveDemoUrl" href="#get">Open the live store</a></p>
+        <p class="setup-hint" hidden>Add your checkout and contact links in <code>config.js</code> to show the buttons.</p>
+      </div>
+    </div>
+    <div class="wrap"><div class="tiers" data-tiers hidden></div><p class="tiers-foot" data-seller-text="tiersFoot"></p><p class="setup-hint tiers-hint" hidden>Add a <code>buyUrl</code> to each tier in <code>config.js</code> (one Gumroad product or variant per tier).</p></div>
+  </section>
+
+  <section class="band" id="faq">
+    <div class="wrap narrow">
+      <h2>Questions</h2>
+      <details><summary>Does it come with products or codes to sell?</summary><p>No. It is the store software. You add your own catalogue and stock, and you need the right to sell each product.</p></details>
+      <details><summary>Is payment checking automatic?</summary><p>The customer enters the bKash transaction ID and an admin approves it, from the dashboard or Telegram. A card gateway can be connected under your own agreement with the provider.</p></details>
+      <details><summary>Can I sell outside Bangladesh?</summary><p>Yes, with a small change. Prices ship in Taka: switching currency is a code change across the price displays, and the Professional and Agency tiers include help with it. The transaction-ID check works for any wallet or bank transfer that gives the buyer a reference (M-Pesa, GCash, UPI, Easypaisa and similar). For cards, connect a gateway you already have an account with.</p></details>
+      <details><summary>Can I rename it?</summary><p>Yes. Set the store name and the header, page titles, emails, legal pages and bot messages all use it.</p></details>
+      <details><summary>Do I need the Telegram bots?</summary><p>No. They are optional; the dashboard does everything they do.</p></details>
+      <details><summary>What happens if the licence check can't reach the server?</summary><p>Builds go on for 14 days after the last good check. Without a valid key you can still develop and run the store; you can't build a new release.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span data-seller-text="productName">RetroHub</span>
+  <a data-seller-link="contactUrl" href="#get">Contact</a>
+</footer>
+</body>
+</html>

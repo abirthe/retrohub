@@ -29,6 +29,7 @@ import {
 import { cn } from "@/lib/utils";
 import { PendingPaymentBanner } from "@/components/orders/PendingPaymentBanner";
 import { isProtectedSignOutRoute } from "@/lib/authUtils";
+import { STORE, wordmarkParts } from "@/config/store";
 
 const ShopHeader = () => {
   const location = useLocation();
@@ -92,7 +93,7 @@ const ShopHeader = () => {
         >
           <img
             src="/images/logo-monogram.jpg"
-            alt="RetroHub"
+            alt={STORE.name}
             width="32"
             height="32"
             decoding="async"
@@ -100,110 +101,116 @@ const ShopHeader = () => {
             className="h-8 w-8 rounded-lg object-cover ring-1 ring-primary/40 shadow-[0_0_12px_rgba(0,240,255,0.25)] transition-all duration-300 pointer-events-none select-none group-hover:scale-105 group-hover:ring-primary group-hover:shadow-[0_0_16px_rgba(0,240,255,0.4)]"
           />
           <span className="font-display text-xl font-extrabold tracking-wider text-foreground transition-transform group-hover:scale-[1.02] pointer-events-none select-none">
-            <span className="text-primary">RETRO</span>HUB
+            {(() => { const [a, b] = wordmarkParts(); return <><span className="text-primary">{a}</span>{b}</>; })()}
           </span>
         </Link>
 
         {/* Desktop nav */}
         <nav className="hidden sm:flex items-center gap-3">
-          <Link to="/" onClick={handleHomeClick}>
-            <Button
-              variant={
-                !isAdminPage && location.pathname === "/" && !location.search
-                  ? "default"
-                  : "ghost"
-              }
-              size="sm"
-              className={
-                !isAdminPage && location.pathname === "/" && !location.search
-                  ? "gradient-primary font-display text-xs tracking-wider"
-                  : "font-display text-xs tracking-wider text-muted-foreground hover:text-white"
-              }
-            >
+          <Button
+            asChild
+            variant={
+              !isAdminPage && location.pathname === "/" && !location.search
+                ? "default"
+                : "ghost"
+            }
+            size="sm"
+            className={
+              !isAdminPage && location.pathname === "/" && !location.search
+                ? "gradient-primary font-display text-xs tracking-wider"
+                : "font-display text-xs tracking-wider text-muted-foreground hover:text-white"
+            }
+          >
+            <Link to="/" onClick={handleHomeClick}>
               Shop
-            </Button>
-          </Link>
-          <Link to="/?category=topup">
-            <Button
-              variant={
-                location.search.includes("category=topup") ? "default" : "ghost"
-              }
-              size="sm"
-              className={
-                location.search.includes("category=topup")
-                  ? "gradient-primary font-display text-xs tracking-wider"
-                  : "font-display text-xs tracking-wider text-muted-foreground hover:text-white"
-              }
-            >
+            </Link>
+          </Button>
+          <Button
+            asChild
+            variant={
+              location.search.includes("category=topup") ? "default" : "ghost"
+            }
+            size="sm"
+            className={
+              location.search.includes("category=topup")
+                ? "gradient-primary font-display text-xs tracking-wider"
+                : "font-display text-xs tracking-wider text-muted-foreground hover:text-white"
+            }
+          >
+            <Link to="/?category=topup">
               <Zap className="h-3.5 w-3.5 mr-1.5 text-yellow-400" />
-              Top-Up
-            </Button>
-          </Link>
-          <Link to="/?category=rent">
-            <Button
-              variant={
-                location.search.includes("category=rent")
-                  ? "default"
-                  : "ghost"
-              }
-              size="sm"
-              className={
-                location.search.includes("category=rent")
-                  ? "gradient-primary font-display text-xs tracking-wider"
-                  : "font-display text-xs tracking-wider text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/10"
-              }
-            >
+              Top-up
+            </Link>
+          </Button>
+          <Button
+            asChild
+            variant={
+              location.search.includes("category=rent")
+                ? "default"
+                : "ghost"
+            }
+            size="sm"
+            className={
+              location.search.includes("category=rent")
+                ? "gradient-primary font-display text-xs tracking-wider"
+                : "font-display text-xs tracking-wider text-emerald-400 hover:text-emerald-300 hover:bg-emerald-500/10"
+            }
+          >
+            <Link to="/?category=rent">
               <KeyRound className="h-3.5 w-3.5 mr-1.5 text-emerald-400" />
-              Game Rent
-            </Button>
-          </Link>
-          <Link to="/?category=service">
-            <Button
-              variant={
-                location.search.includes("category=service")
-                  ? "default"
-                  : "ghost"
-              }
-              size="sm"
-              className={
-                location.search.includes("category=service")
-                  ? "gradient-primary font-display text-xs tracking-wider"
-                  : "font-display text-xs tracking-wider text-muted-foreground hover:text-white"
-              }
-            >
+              Game rent
+            </Link>
+          </Button>
+          <Button
+            asChild
+            variant={
+              location.search.includes("category=service")
+                ? "default"
+                : "ghost"
+            }
+            size="sm"
+            className={
+              location.search.includes("category=service")
+                ? "gradient-primary font-display text-xs tracking-wider"
+                : "font-display text-xs tracking-wider text-muted-foreground hover:text-white"
+            }
+          >
+            <Link to="/?category=service">
               <Wrench className="h-3.5 w-3.5 mr-1.5 text-cyan-400" />
               Services
-            </Button>
-          </Link>
-          <Link to="/custom-order">
+            </Link>
+          </Button>
+          <Button
+            asChild
+            variant={
+              location.pathname === "/custom-order" ? "default" : "ghost"
+            }
+            size="sm"
+            className={
+              location.pathname === "/custom-order"
+                ? "gradient-primary font-display text-xs tracking-wider"
+                : "font-display text-xs tracking-wider text-muted-foreground hover:text-white"
+            }
+          >
+            <Link to="/custom-order">
+              Custom order
+            </Link>
+          </Button>
+          {isAdmin && (
             <Button
-              variant={
-                location.pathname === "/custom-order" ? "default" : "ghost"
-              }
+              asChild
+              variant={isAdminPage ? "default" : "ghost"}
               size="sm"
               className={
-                location.pathname === "/custom-order"
+                isAdminPage
                   ? "gradient-primary font-display text-xs tracking-wider"
-                  : "font-display text-xs tracking-wider text-muted-foreground hover:text-white"
+                  : "font-display text-xs tracking-wider"
               }
             >
-              Custom Order
-            </Button>
-          </Link>
-          {isAdmin && (
-            <Link to="/admin">
-              <Button
-                variant={isAdminPage ? "default" : "ghost"}
-                size="sm"
-                className={
-                  isAdminPage
-                    ? "gradient-primary font-display text-xs tracking-wider"
-                    : "font-display text-xs tracking-wider"
-                }
-              >
+              <Link to="/admin">
                 Admin
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           )}
 
           {user ? (
@@ -212,6 +219,7 @@ const ShopHeader = () => {
                 <Button
                   variant="outline"
                   size="icon"
+                  aria-label="Account menu"
                   className="border-primary/30 hover:border-primary"
                 >
                   <User className="h-4 w-4" />
@@ -230,7 +238,7 @@ const ShopHeader = () => {
                 <Link to="/orders">
                   <DropdownMenuItem className="cursor-pointer">
                     <ShoppingCart className="h-4 w-4 mr-2" />
-                    My Orders
+                    My orders
                   </DropdownMenuItem>
                 </Link>
                 <DropdownMenuItem
@@ -239,55 +247,58 @@ const ShopHeader = () => {
                   className="text-destructive cursor-pointer focus:text-destructive"
                 >
                   <LogOut className="h-4 w-4 mr-2" />
-                  {isSigningOut ? "Signing Out..." : "Sign Out"}
+                  {isSigningOut ? "Signing out…" : "Sign out"}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <Link to="/auth">
-              <Button
-                variant="outline"
-                size="sm"
-                className="border-primary/30 hover:border-primary font-display text-xs tracking-wider"
-              >
-                Sign In
-              </Button>
-            </Link>
+            <Button
+              asChild
+              variant="outline"
+              size="sm"
+              className="border-primary/30 hover:border-primary font-display text-xs tracking-wider"
+            >
+              <Link to="/auth">
+                Sign in
+              </Link>
+            </Button>
           )}
 
-          <Link to="/checkout">
-            <Button
-              variant="outline"
-              size="icon"
-              className="relative border-primary/30 hover:border-primary"
-            >
+          <Button
+            asChild
+            variant="outline"
+            size="icon"
+            className="relative border-primary/30 hover:border-primary"
+          >
+            <Link to="/checkout" aria-label={totalItems > 0 ? `Cart, ${totalItems} ${totalItems === 1 ? "item" : "items"}` : "Cart"}>
               <ShoppingCart className="h-4 w-4" />
               {totalItems > 0 && (
-                <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full gradient-accent text-[10px] font-bold flex items-center justify-center text-accent-foreground">
+                <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full gradient-accent text-[10px] font-bold flex items-center justify-center text-accent-foreground" aria-hidden="true">
                   {totalItems}
                 </span>
               )}
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </nav>
 
         {/* Mobile right cluster */}
         <div className="flex sm:hidden items-center gap-2">
           {/* Cart icon always visible on mobile */}
-          <Link to="/checkout" onClick={closeMobile}>
-            <Button
-              variant="outline"
-              size="icon"
-              className="relative border-primary/30 hover:border-primary h-9 w-9"
-            >
+          <Button
+            asChild
+            variant="outline"
+            size="icon"
+            className="relative border-primary/30 hover:border-primary h-9 w-9"
+          >
+            <Link to="/checkout" onClick={closeMobile} aria-label={totalItems > 0 ? `Cart, ${totalItems} ${totalItems === 1 ? "item" : "items"}` : "Cart"}>
               <ShoppingCart className="h-4 w-4" />
               {totalItems > 0 && (
-                <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full gradient-accent text-[10px] font-bold flex items-center justify-center text-accent-foreground">
+                <span className="absolute -top-1 -right-1 h-4 w-4 rounded-full gradient-accent text-[10px] font-bold flex items-center justify-center text-accent-foreground" aria-hidden="true">
                   {totalItems}
                 </span>
               )}
-            </Button>
-          </Link>
+            </Link>
+          </Button>
 
           {/* Hamburger */}
           <Button
@@ -295,7 +306,7 @@ const ShopHeader = () => {
             size="icon"
             className="h-9 w-9 border border-white/10"
             onClick={() => setMobileOpen((o) => !o)}
-            aria-label="Toggle menu"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen}
           >
             {mobileOpen ? (
               <X className="h-5 w-5" />
@@ -339,7 +350,7 @@ const ShopHeader = () => {
             )}
           >
             <Zap className="h-4 w-4 text-yellow-400" />
-            Top-Up
+            Top-up
           </Link>
 
           <Link
@@ -353,7 +364,7 @@ const ShopHeader = () => {
             )}
           >
             <KeyRound className="h-4 w-4 text-emerald-400" />
-            Game Rent
+            Game rent
           </Link>
 
           <Link
@@ -381,7 +392,7 @@ const ShopHeader = () => {
             )}
           >
             <MessageSquare className="h-4 w-4 text-primary" />
-            Custom Order
+            Custom order
           </Link>
 
           {isAdmin && (
@@ -407,7 +418,7 @@ const ShopHeader = () => {
               className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-display tracking-wide text-muted-foreground hover:bg-white/5 hover:text-foreground transition-colors"
             >
               <ShoppingCart className="h-4 w-4" />
-              My Orders
+              My orders
             </Link>
           )}
 
@@ -423,7 +434,7 @@ const ShopHeader = () => {
                   className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-display tracking-wide text-destructive hover:bg-destructive/10 transition-colors disabled:opacity-50"
                 >
                   <LogOut className="h-4 w-4" />
-                  {isSigningOut ? "Signing Out..." : "Sign Out"}
+                  {isSigningOut ? "Signing out…" : "Sign out"}
                 </button>
               </div>
             ) : (
@@ -433,7 +444,7 @@ const ShopHeader = () => {
                 className="flex items-center justify-center gap-2 mx-2 py-3 rounded-xl text-sm font-display tracking-wider gradient-primary text-primary-foreground"
               >
                 <User className="h-4 w-4" />
-                Sign In / Register
+                Sign in or register
               </Link>
             )}
           </div>

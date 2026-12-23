@@ -29,14 +29,15 @@ export function PaymentExpiredCard({ onReorder }: PaymentExpiredCardProps) {
           <RotateCcw className="w-4 h-4" />
           Restore Items to Cart & Re-order
         </Button>
-        <Link to="/orders">
-          <Button
-            variant="outline"
-            className="text-sm font-display tracking-wider h-11 border-white/10"
-          >
-            View All Orders
-          </Button>
-        </Link>
+        <Button
+          asChild
+          variant="outline"
+          className="text-sm font-display tracking-wider h-11 border-white/10"
+        >
+          <Link to="/orders">
+            View all orders
+          </Link>
+        </Button>
       </div>
     </Card>
   );

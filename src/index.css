@@ -20,7 +20,7 @@
     --secondary-foreground: 210 20% 85%;
 
     --muted: 220 14% 14%;
-    --muted-foreground: 215 12% 50%;
+    --muted-foreground: 215 12% 62%;
 
     --accent: 30 100% 55%;
     --accent-foreground: 220 20% 7%;
@@ -75,6 +75,12 @@
     touch-action: manipulation;
   }
 
+  /* Visible keyboard focus everywhere, without a ring on mouse click */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
   h1,
   h2,
   h3,
@@ -114,6 +120,17 @@
     pointer-events: none !important;
     width: 0 !important;
     height: 0 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

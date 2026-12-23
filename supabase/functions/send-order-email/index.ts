@@ -12,7 +12,7 @@ const corsHeaders = {
 };
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY") || "";
-const FROM_EMAIL = Deno.env.get("FROM_EMAIL") || "noreply@retrohub.com";
+const FROM_EMAIL = Deno.env.get("FROM_EMAIL") || "noreply@example.com";
 
 interface EmailPayload {
   order_id: string;
@@ -74,12 +74,12 @@ serve(async (req: Request) => {
                 <div class="code">${payload.code}</div>
               </div>
               
-              <p><strong>Important:</strong> Please save this code securely. You can also view it anytime in your <a href="${Deno.env.get("SITE_URL") || "https://www.retrohub.tech"}/orders">order history</a>.</p>
+              <p><strong>Important:</strong> Please save this code securely. You can also view it anytime in your <a href="${Deno.env.get("SITE_URL") || ""}/orders">order history</a>.</p>
               
-              <a href="${Deno.env.get("SITE_URL") || "https://www.retrohub.tech"}/orders" class="button">View All Orders</a>
+              <a href="${Deno.env.get("SITE_URL") || ""}/orders" class="button">View All Orders</a>
             </div>
             <div class="footer">
-              <p>© 2026 RETROHUB. Dev by ABIR HOSSAIN</p>
+              <p>© ${new Date().getFullYear()} ${Deno.env.get("STORE_NAME") || "RetroHub"}</p>
               <p>If you have any questions, please contact our support team.</p>
             </div>
           </div>

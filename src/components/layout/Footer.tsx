@@ -9,6 +9,7 @@ import {
   ExternalLink,
   Lock,
 } from "lucide-react";
+import { STORE, wordmarkParts } from "@/config/store";
 
 export const Footer: React.FC = () => {
   const location = useLocation();
@@ -18,81 +19,86 @@ export const Footer: React.FC = () => {
     return null;
   }
 
+  // The home page already shows these four assurances under the hero, so skip them there.
+  const showAssurances = location.pathname !== "/";
+
   return (
     <footer className="relative z-20 border-t border-white/10 bg-background/80 backdrop-blur-xl mt-auto">
       {/* Top Trust & Value Properties Bar */}
-      <div className="border-b border-white/5 bg-white/[0.015]">
-        <div className="container py-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {/* Property 1 */}
-            <div className="flex items-start gap-3.5 p-3 rounded-xl bg-card/20 border border-white/5">
-              <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
-                <Zap className="w-5 h-5" />
-              </div>
-              <div className="space-y-1">
-                <h4 className="font-display text-sm font-bold text-white tracking-wide">
-                  Instant Delivery
-                </h4>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  Automated digital keys & credentials dispatched straight to
-                  your Customer Console.
-                </p>
-              </div>
-            </div>
-
-            {/* Property 2 */}
-            <div className="flex items-start gap-3.5 p-3 rounded-xl bg-card/20 border border-white/5">
-              <div className="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400 shrink-0">
-                <ShieldCheck className="w-5 h-5" />
-              </div>
-              <div className="space-y-1">
-                <h4 className="font-display text-sm font-bold text-white tracking-wide">
-                  100% Verified Valid
-                </h4>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  Genuine distributor wholesale keys backed by our full
-                  replacement guarantee.
-                </p>
-              </div>
-            </div>
-
-            {/* Property 3 */}
-            <div className="flex items-start gap-3.5 p-3 rounded-xl bg-card/20 border border-white/5">
-              <div className="w-10 h-10 rounded-lg bg-pink-500/10 flex items-center justify-center text-pink-400 shrink-0">
-                <Smartphone className="w-5 h-5" />
-              </div>
-              <div className="space-y-1">
-                <h4 className="font-display text-sm font-bold text-white tracking-wide">
-                  bKash Exclusive Pay
-                </h4>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  Fast, secure local payments with bKash Send Money & instant
-                  TrxID submission.
-                </p>
-              </div>
-            </div>
-
-            {/* Property 4 */}
-            <div className="flex items-start gap-3.5 p-3 rounded-xl bg-card/20 border border-white/5">
-              <div className="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400 shrink-0">
-                <Send className="w-5 h-5 rotate-45" />
-              </div>
-              <div className="space-y-1">
-                <div className="flex items-center gap-1.5">
-                  <h4 className="font-display text-sm font-bold text-white tracking-wide">
-                    Telegram Concierge
-                  </h4>
-                  <Sparkles className="w-3 h-3 text-cyan-300 animate-pulse" />
+      {showAssurances && (
+        <div className="border-b border-white/5 bg-white/[0.015]">
+          <div className="container py-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {/* Property 1 */}
+              <div className="flex items-start gap-3.5 p-3 rounded-xl bg-card/20 border border-white/5">
+                <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
+                  <Zap className="w-5 h-5" />
                 </div>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  24/7 dedicated live assistance and custom product sourcing via
-                  @retrochanbot.
-                </p>
+                <div className="space-y-1">
+                  <h4 className="font-display text-sm font-bold text-white tracking-wide">
+                    Instant delivery
+                  </h4>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    Automated digital keys & credentials dispatched straight to
+                    your Customer Console.
+                  </p>
+                </div>
+              </div>
+
+              {/* Property 2 */}
+              <div className="flex items-start gap-3.5 p-3 rounded-xl bg-card/20 border border-white/5">
+                <div className="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400 shrink-0">
+                  <ShieldCheck className="w-5 h-5" />
+                </div>
+                <div className="space-y-1">
+                  <h4 className="font-display text-sm font-bold text-white tracking-wide">
+                    100% verified valid
+                  </h4>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    Genuine distributor wholesale keys backed by our full
+                    replacement guarantee.
+                  </p>
+                </div>
+              </div>
+
+              {/* Property 3 */}
+              <div className="flex items-start gap-3.5 p-3 rounded-xl bg-card/20 border border-white/5">
+                <div className="w-10 h-10 rounded-lg bg-pink-500/10 flex items-center justify-center text-pink-400 shrink-0">
+                  <Smartphone className="w-5 h-5" />
+                </div>
+                <div className="space-y-1">
+                  <h4 className="font-display text-sm font-bold text-white tracking-wide">
+                    bKash exclusive pay
+                  </h4>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    Fast, secure local payments with bKash Send Money & instant
+                    TrxID submission.
+                  </p>
+                </div>
+              </div>
+
+              {/* Property 4 */}
+              <div className="flex items-start gap-3.5 p-3 rounded-xl bg-card/20 border border-white/5">
+                <div className="w-10 h-10 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400 shrink-0">
+                  <Send className="w-5 h-5 rotate-45" />
+                </div>
+                <div className="space-y-1">
+                  <div className="flex items-center gap-1.5">
+                    <h4 className="font-display text-sm font-bold text-white tracking-wide">
+                      Telegram concierge
+                    </h4>
+                    <Sparkles className="w-3 h-3 text-cyan-300 animate-pulse" />
+                  </div>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    24/7 dedicated live assistance and custom product sourcing via
+                    Telegram.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Main Footer Links & Brand Section */}
       <div className="container py-12 lg:py-16">
@@ -102,7 +108,7 @@ export const Footer: React.FC = () => {
             <Link to="/" className="inline-flex items-center gap-2.5 group">
               <img
                 src="/images/logo-monogram.jpg"
-                alt="RetroHub"
+                alt={STORE.name}
                 width="32"
                 height="32"
                 loading="lazy"
@@ -110,7 +116,7 @@ export const Footer: React.FC = () => {
                 className="h-8 w-8 rounded-lg object-cover ring-1 ring-primary/40 shadow-[0_0_12px_rgba(0,240,255,0.25)] transition-all duration-300 group-hover:scale-105"
               />
               <span className="font-display text-xl font-extrabold tracking-wider text-foreground">
-                <span className="text-primary">RETRO</span>HUB
+                {(() => { const [a, b] = wordmarkParts(); return <><span className="text-primary">{a}</span>{b}</>; })()}
               </span>
             </Link>
 
@@ -202,7 +208,7 @@ export const Footer: React.FC = () => {
                   to="/custom-order"
                   className="text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"
                 >
-                  <span>Custom Order Request</span>
+                  <span>Custom order request</span>
                   <span className="text-[10px] px-1.5 py-0.2 rounded bg-primary/10 text-primary font-mono">
                     15m
                   </span>
@@ -210,7 +216,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a
-                  href="https://t.me/retrochanbot"
+                  href={STORE.supportTelegramUrl || "/orders"}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-cyan-400 hover:text-cyan-300 transition-colors inline-flex items-center gap-1"
@@ -224,7 +230,7 @@ export const Footer: React.FC = () => {
                   to="/auth"
                   className="text-muted-foreground hover:text-primary transition-colors"
                 >
-                  Sign In / Register
+                  Sign in or register
                 </Link>
               </li>
             </ul>
@@ -268,7 +274,7 @@ export const Footer: React.FC = () => {
                 <span className="text-muted-foreground/80 block">
                   Support:{" "}
                   <span className="font-mono text-foreground">
-                    @retrochanbot
+                    {STORE.supportTelegram ? `@${STORE.supportTelegram}` : "Telegram"}
                   </span>
                 </span>
               </li>
@@ -279,12 +285,11 @@ export const Footer: React.FC = () => {
         {/* Bottom Bar */}
         <div className="mt-12 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
           <p>
-            © {new Date().getFullYear()} RETROHUB. All rights reserved. Dev by
-            ABIR HOSSAIN.
+            © {new Date().getFullYear()} {STORE.legalName}. All rights reserved.
           </p>
           <div className="flex items-center gap-4 text-[11px]">
             <span className="text-muted-foreground/60">
-              Instant Auto Delivery
+              Instant auto delivery
             </span>
             <span className="text-white/10">•</span>
             <span className="text-muted-foreground/60">

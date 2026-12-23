@@ -1,7 +1,7 @@
 // @ts-nocheck
 // deno-lint-ignore-file no-explicit-any
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { CUSTOMER_BOT_TOKEN, ADMIN_BOT_TOKEN, STAFF_CHAT_ID, supabase, corsHeaders, XAI_API_KEY, XAI_TEAM_ID } from "./config.ts";
+import { CUSTOMER_BOT_TOKEN, ADMIN_BOT_TOKEN, STAFF_CHAT_ID, supabase, corsHeaders, XAI_API_KEY, XAI_TEAM_ID, SITE_URL, SITE_HOST, BKASH_NUMBER, BKASH_FEE_PERCENT, CUSTOMER_BOT_USERNAME, STORE_NAME, BOT_NAME } from "./config.ts";
 import { escapeHtml, sleep } from "./utils.ts";
 
 async function sendChatAction(
@@ -449,7 +449,7 @@ async function getRetroChanIntelligenceResponse(
           : activeOrder.status === "payment_verified" ||
               activeOrder.status === "sourcing"
             ? `🚀 Your payment is verified and our engine is actively preparing your key. Most codes arrive within 5–15 minutes!`
-            : `💳 We're verifying your transaction. If you've already sent bKash, make sure you submitted the TrxID at retrohub.tech/payment!`)
+            : `💳 We're verifying your transaction. If you've already sent bKash, make sure you submitted the TrxID at ${SITE_HOST}/payment!`)
       );
     }
     return `I can track any order for you instantly! 🔍 Just send your <b>8-character Order ID</b> (from your checkout receipt or confirmation SMS), or tap <b>Track My Order</b> below.`;
@@ -465,12 +465,12 @@ async function getRetroChanIntelligenceResponse(
     clean.includes("fee")
   ) {
     return (
-      `💳 <b>RetroHub bKash Payment Guide:</b>\n\n` +
+      `💳 <b>${STORE_NAME} bKash Payment Guide:</b>\n\n` +
       `• <b>Method:</b> We accept exclusively <b>bKash Send Money</b>.\n` +
-      `• <b>Official Number:</b> <code>01580382868</code> (Tap to copy)\n` +
+      `• <b>Official Number:</b> <code>${BKASH_NUMBER}</code> (Tap to copy)\n` +
       `• <b>Charge:</b> Please include the <b>1% bKash fee</b> in your payment amount.\n` +
       `• <b>Reference:</b> Use your Order ID as the transaction reference.\n\n` +
-      `After sending money, enter your 10-character Transaction ID at <a href="https://www.retrohub.tech/payment">retrohub.tech/payment</a> for instant verification! ⚡`
+      `After sending money, enter your 10-character Transaction ID at <a href="${SITE_URL}/payment">${SITE_HOST}/payment</a> for instant verification! ⚡`
     );
   }
 
@@ -486,7 +486,7 @@ async function getRetroChanIntelligenceResponse(
     return (
       `⚡ <b>Digital Delivery Speed:</b>\n\n` +
       `All automated items (Steam keys, Apple/Google gift cards, game top-ups) are delivered within <b>1 to 15 minutes</b> after bKash payment verification!\n\n` +
-      `Once delivered, your digital credentials will appear right here in Telegram and in your web Customer Console at <a href="https://www.retrohub.tech/orders">retrohub.tech/orders</a>. ✨`
+      `Once delivered, your digital credentials will appear right here in Telegram and in your web Customer Console at <a href="${SITE_URL}/orders">${SITE_HOST}/orders</a>. ✨`
     );
   }
 
@@ -524,7 +524,7 @@ async function getRetroChanIntelligenceResponse(
     ) {
       return (
         `🎮 <b>Custom Games & Special Requests:</b>\n\n` +
-        `Yes, absolutely! At RetroHub, even if a specific game of your choice is not currently listed in our automated catalog, we offer <b>Custom On-Demand Game Sourcing</b> for virtually ANY title on PC (Steam, EA, Epic) or Consoles (PlayStation, Xbox, Nintendo)!\n\n` +
+        `Yes, absolutely! At ${STORE_NAME}, even if a specific game of your choice is not currently listed in our automated catalog, we offer <b>Custom On-Demand Game Sourcing</b> for virtually ANY title on PC (Steam, EA, Epic) or Consoles (PlayStation, Xbox, Nintendo)!\n\n` +
         `👉 <b>How to get it:</b> Simply tap <b>👨‍💻 Talk to Human Agent</b> below and tell our merchant desk which game and edition you want. We will check regional distributor pricing and provide an instant bKash checkout quote for you! ⚡`
       );
     }
@@ -543,7 +543,7 @@ async function getRetroChanIntelligenceResponse(
       return (
         `🎮 <b>Found in our Live Catalog:</b>\n\n` +
         `${itemsList}\n\n` +
-        `🛒 Order instantly at <a href="https://www.retrohub.tech">retrohub.tech</a> with bKash Send Money to <code>01580382868</code>!`
+        `🛒 Order instantly at <a href="${SITE_URL}">${SITE_HOST}</a> with bKash Send Money to <code>${BKASH_NUMBER}</code>!`
       );
     }
 
@@ -564,13 +564,13 @@ async function getRetroChanIntelligenceResponse(
     ).join("\n");
 
     return (
-      `🎮 <b>RetroHub Live Catalog & Featured Stock:</b>\n\n` +
+      `🎮 <b>${STORE_NAME} Live Catalog & Featured Stock:</b>\n\n` +
       (sampleProducts ? `${sampleProducts}\n\n` : "") +
       `• <b>Global Game Keys:</b> Steam, PlayStation Network, Xbox Game Pass, Nintendo eShop\n` +
       `• <b>Digital Gift Cards:</b> Apple App Store, Google Play, Razer Gold, Roblox\n` +
       `• <b>In-Game Top-Ups:</b> Free Fire Diamonds, PUBG UC, Valorant Points\n` +
       `• <b>Custom Orders:</b> On-demand sourcing for regional titles!\n\n` +
-      `Explore live stock and instant delivery at: <a href="https://www.retrohub.tech">retrohub.tech</a> 🛒`
+      `Explore live stock and instant delivery at: <a href="${SITE_URL}">${SITE_HOST}</a> 🛒`
     );
   }
 
@@ -586,7 +586,7 @@ async function getRetroChanIntelligenceResponse(
   ) {
     return (
       `We sincerely apologize for the frustration, ${escapeHtml(name)}! 🛡️\n\n` +
-      `At RetroHub, every purchase comes with our <b>100% Genuine Key & Verified Delivery Guarantee</b>. If a key has region issues or cannot be redeemed, we immediately verify and replace it or issue a prompt refund.\n\n` +
+      `At ${STORE_NAME}, every purchase comes with our <b>100% Genuine Key & Verified Delivery Guarantee</b>. If a key has region issues or cannot be redeemed, we immediately verify and replace it or issue a prompt refund.\n\n` +
       `If you'd like our merchant team to inspect your case personally, tap <b>Talk to Human Agent</b> below, or send your Order ID so I can look up the details right now!`
     );
   }
@@ -617,7 +617,7 @@ async function getRetroChanIntelligenceResponse(
     clean.includes("good evening")
   ) {
     return (
-      `Hello ${escapeHtml(name)}! 👋 Welcome to <b>RetroHub Customer Care</b>! I'm Retro Chan, your 24/7 automated support concierge.\n\n` +
+      `Hello ${escapeHtml(name)}! 👋 Welcome to <b>${STORE_NAME} Customer Care</b>! I'm ${BOT_NAME}, your 24/7 automated support concierge.\n\n` +
       `I can help you check orders, look up game keys, answer payment questions, or connect you with human support. What can I do for you today? ✨`
     );
   }
@@ -631,13 +631,13 @@ async function getRetroChanIntelligenceResponse(
     clean.includes("awesome") ||
     clean.includes("ok")
   ) {
-    return `You're very welcome, ${escapeHtml(name)}! 😊 It's always my pleasure to help. If you ever have another question or need a new game, RetroHub is here for you 24/7! 🎮`;
+    return `You're very welcome, ${escapeHtml(name)}! 😊 It's always my pleasure to help. If you ever have another question or need a new game, ${STORE_NAME} is here for you 24/7! 🎮`;
   }
 
   // Default smart fallback
   return (
     `Thanks for reaching out, ${escapeHtml(name)}! 😊\n\n` +
-    `I'm Retro Chan, your support concierge at RetroHub. I can check your order status, look up game credentials, check our live game catalog, explain bKash payment, or route you to a live agent. What would you like assistance with?`
+    `I'm ${BOT_NAME}, your support concierge at ${STORE_NAME}. I can check your order status, look up game credentials, check our live game catalog, explain bKash payment, or route you to a live agent. What would you like assistance with?`
   );
 }
 
@@ -683,10 +683,10 @@ async function _getAiResponseLegacy(
 
     const catalogSnippet = cachedCatalog;
 
-    const systemPrompt = `You are Retro Chan, the witty, charming, and highly intelligent customer support AI for Retro Hub (https://www.retrohub.tech).
-RetroHub Knowledge Base & Rules:
+    const systemPrompt = `You are ${BOT_NAME}, the witty, charming, and highly intelligent customer support AI for ${STORE_NAME} (${SITE_URL}).
+${STORE_NAME} Knowledge Base & Rules:
 1. Core Business: Premier instant digital game key & gaming gift card storefront. We sell Steam, PSN, Xbox, Nintendo keys, Apple/Google gift cards, and game top-ups (Free Fire, PUBG, Valorant).
-2. Payments: EXCLUSIVELY bKash Send Money to 01580382868. Customers must add a 1% bKash fee and use their Order ID as reference. Verification happens at retrohub.tech/payment.
+2. Payments: EXCLUSIVELY bKash Send Money to ${BKASH_NUMBER}. Customers must add a ${BKASH_FEE_PERCENT}% bKash fee and use their Order ID as reference. Verification happens at ${SITE_HOST}/payment.
 3. Delivery: 1–15 minutes automated delivery after payment verification.
 4. Refunds & Issues: 100% Genuine Key Guarantee. If a key is invalid/region-locked, we verify and replace or refund immediately.
 5. Interaction Policy: Handle ALL customer queries confidently and accurately. Do NOT hallucinate prices or policies. If you do not know something, politely offer to escalate. Be extremely concise to save tokens and provide rapid, accurate answers.
@@ -850,7 +850,7 @@ async function classifyCustomerIntent(
   }
 
   try {
-    const classifierPrompt = `You are an intent classifier for RetroHub, a digital game key & gift card store in Bangladesh.
+    const classifierPrompt = `You are an intent classifier for ${STORE_NAME}, a digital game key & gift card store in Bangladesh.
 Return ONLY valid JSON matching this exact schema — no markdown, no explanation:
 {"intent":"product_search|order_status|payment_help|delivery_info|complaint|human_request|greeting|thanks|general_question","entities":{"game":"name or null","platform":"Steam|Xbox|PlayStation|Nintendo|null","order_id":"hex id or null","keywords":["search","terms"]},"sentiment":"positive|neutral|negative|frustrated"}
 
@@ -976,7 +976,7 @@ async function queryBrainGine(
       if (isCustomRequest) {
         payload.facts.customSourceAvailable = true;
         payload.facts.storeOverview = {
-          url: "https://www.retrohub.tech",
+          url: SITE_URL,
           categories: [
             "Custom On-Demand Game Sourcing for PC (Steam, EA, Epic)",
             "Console Keys (PlayStation, Xbox, Nintendo)",
@@ -1015,7 +1015,7 @@ async function queryBrainGine(
           }));
         }
         payload.facts.storeOverview = {
-          url: "https://www.retrohub.tech",
+          url: SITE_URL,
           categories: [
             "Global Game Keys (Steam, PSN, Xbox, Nintendo)",
             "Digital Gift Cards (Apple, Google Play, Razer Gold, Roblox)",
@@ -1038,23 +1038,23 @@ async function queryBrainGine(
     case "payment_help": {
       payload.facts.payment = {
         method: "bKash Send Money",
-        number: "01580382868",
+        number: BKASH_NUMBER,
         fee: "1% bKash fee (include in payment amount)",
-        verificationUrl: "https://www.retrohub.tech/payment",
+        verificationUrl: `${SITE_URL}/payment`,
       };
       break;
     }
     case "delivery_info": {
       payload.facts.delivery = {
         sla: "1\u201315 minutes after bKash payment verification",
-        channels: ["Telegram (this chat)", "Web Customer Console at retrohub.tech/orders"],
+        channels: ["Telegram (this chat)", `Web Customer Console at ${SITE_HOST}/orders`],
       };
       if (sessionContext?.order) payload.facts.order = buildOrderFacts(sessionContext.order);
       break;
     }
     case "complaint": {
       payload.facts.refundPolicy =
-        "100% Genuine Key & Verified Delivery Guarantee. If a key is invalid or region-locked, RetroHub immediately verifies and replaces it or issues a prompt refund.";
+        `100% Genuine Key & Verified Delivery Guarantee. If a key is invalid or region-locked, ${STORE_NAME} immediately verifies and replaces it or issues a prompt refund.`;
       if (sessionContext?.order) payload.facts.order = buildOrderFacts(sessionContext.order);
       break;
     }
@@ -1065,7 +1065,7 @@ async function queryBrainGine(
     case "greeting": {
       const products = await getLiveProducts();
       payload.facts.storeOverview = {
-        url: "https://www.retrohub.tech",
+        url: SITE_URL,
         categories: ["Order Tracking", "Game Key Lookup", "bKash Payment Help", "Live Agent Connection"],
       };
       if (products.length > 0) {
@@ -1083,7 +1083,7 @@ async function queryBrainGine(
     }
     default: {
       payload.facts.storeOverview = {
-        url: "https://www.retrohub.tech",
+        url: SITE_URL,
         categories: ["Order Tracking", "Game Key Lookup", "bKash Payment Help", "Live Agent Connection"],
       };
       break;
@@ -1105,7 +1105,7 @@ function formatBrainGineResponse(data: BrainGinePayload): string {
       if (data.facts.customSourceAvailable && !data.facts.noResults && !data.facts.products?.length) {
         return (
           `\u{1F3AE} <b>Custom Games & Special Requests:</b>\n\n` +
-          `Yes, absolutely! At RetroHub, even if a specific game is not in our automated catalog, we offer <b>Custom On-Demand Game Sourcing</b> for virtually ANY title on PC (Steam, EA, Epic) or Consoles (PlayStation, Xbox, Nintendo)!\n\n` +
+          `Yes, absolutely! At ${STORE_NAME}, even if a specific game is not in our automated catalog, we offer <b>Custom On-Demand Game Sourcing</b> for virtually ANY title on PC (Steam, EA, Epic) or Consoles (PlayStation, Xbox, Nintendo)!\n\n` +
           `\u{1F449} <b>How to get it:</b> Tap <b>\u{1F468}\u200D\u{1F4BB} Talk to Human Agent</b> below and tell our merchant desk which game and edition you want. We will provide an instant bKash checkout quote! \u26A1`
         );
       }
@@ -1127,11 +1127,11 @@ function formatBrainGineResponse(data: BrainGinePayload): string {
           .join("\n\n");
         return (
           `\u{1F3AE} <b>Found in our Live Catalog:</b>\n\n${items}\n\n` +
-          `\u{1F6D2} Order instantly at <a href="https://www.retrohub.tech">retrohub.tech</a> with bKash Send Money to <code>01580382868</code>!`
+          `\u{1F6D2} Order instantly at <a href="${SITE_URL}">${SITE_HOST}</a> with bKash Send Money to <code>${BKASH_NUMBER}</code>!`
         );
       }
       const cats = (data.facts.storeOverview?.categories || []).map((c) => `\u2022 <b>${escapeHtml(c)}</b>`).join("\n");
-      return `\u{1F3AE} <b>RetroHub Live Catalog:</b>\n\n${cats}\n\nExplore live stock and instant delivery at: <a href="https://www.retrohub.tech">retrohub.tech</a> \u{1F6D2}`;
+      return `\u{1F3AE} <b>${STORE_NAME} Live Catalog:</b>\n\n${cats}\n\nExplore live stock and instant delivery at: <a href="${SITE_URL}">${SITE_HOST}</a> \u{1F6D2}`;
     }
     case "order_status": {
       if (data.facts.order) {
@@ -1168,7 +1168,7 @@ function formatBrainGineResponse(data: BrainGinePayload): string {
       const p = data.facts.payment;
       if (!p) return "Please contact support for payment assistance.";
       return (
-        `\u{1F4B3} <b>RetroHub bKash Payment Guide:</b>\n\n` +
+        `\u{1F4B3} <b>${STORE_NAME} bKash Payment Guide:</b>\n\n` +
         `\u2022 <b>Method:</b> ${escapeHtml(p.method)}\n` +
         `\u2022 <b>Official Number:</b> <code>${escapeHtml(p.number)}</code> (Tap to copy)\n` +
         `\u2022 <b>Charge:</b> Please include the <b>${escapeHtml(p.fee)}</b> in your payment amount.\n` +
@@ -1201,7 +1201,7 @@ function formatBrainGineResponse(data: BrainGinePayload): string {
       return `I'd be happy to connect you with our human merchant specialist! \u{1F468}\u200D\u{1F4BB}\n\nTap <b>Talk to Human Agent</b> below to alert the merchant desk. An agent will review your chat transcript and reply directly here.`;
     }
     case "greeting": {
-      let text = `Hello ${name}! \u{1F44B} Welcome to <b>RetroHub Customer Care</b>! I'm Retro Chan, your 24/7 support concierge.\n\nI can help you with:\n`;
+      let text = `Hello ${name}! \u{1F44B} Welcome to <b>${STORE_NAME} Customer Care</b>! I'm ${BOT_NAME}, your 24/7 support concierge.\n\nI can help you with:\n`;
       if (data.facts.storeOverview) {
         text += data.facts.storeOverview.categories.map((c) => `\u2022 ${escapeHtml(c)}`).join("\n");
       }
@@ -1213,12 +1213,12 @@ function formatBrainGineResponse(data: BrainGinePayload): string {
       return text;
     }
     case "thanks": {
-      return `You're very welcome, ${name}! \u{1F60A} It's always my pleasure to help. If you ever have another question or need a new game, RetroHub is here for you 24/7! \u{1F3AE}`;
+      return `You're very welcome, ${name}! \u{1F60A} It's always my pleasure to help. If you ever have another question or need a new game, ${STORE_NAME} is here for you 24/7! \u{1F3AE}`;
     }
     default: {
       return (
         `Thanks for reaching out, ${name}! \u{1F60A}\n\n` +
-        `I'm Retro Chan, your support concierge at RetroHub. I can check your order status, look up game credentials, check our live catalog, explain bKash payment, or route you to a live agent. What would you like assistance with?`
+        `I'm ${BOT_NAME}, your support concierge at ${STORE_NAME}. I can check your order status, look up game credentials, check our live catalog, explain bKash payment, or route you to a live agent. What would you like assistance with?`
       );
     }
   }
@@ -1246,7 +1246,7 @@ async function composeCustomerResponse(
   }
 
   try {
-    const composerPrompt = `You are Retro Chan, the witty and charming customer support AI for RetroHub (retrohub.tech), a digital game key store in Bangladesh.
+    const composerPrompt = `You are ${BOT_NAME}, the witty and charming customer support AI for ${STORE_NAME} (${SITE_HOST}), a digital game key store in Bangladesh.
 
 CRITICAL RULES:
 1. Use ONLY the verified facts in the DATA section. NEVER invent prices, stock, order statuses, or policies.
@@ -1255,7 +1255,7 @@ CRITICAL RULES:
 4. Warm, playful gamer tone. Occasional "GG", "GLHF", "level up".
 5. If products are listed, show them with exact prices and stock from the data.
 6. For escalation, tell them to tap "Talk to Human Agent" button.
-7. Include retrohub.tech when relevant.
+7. Include ${SITE_HOST} when relevant.
 
 CUSTOMER INTENT: ${brainGineData.intent}
 CUSTOMER SENTIMENT: ${brainGineData.sentiment}
@@ -1663,7 +1663,7 @@ function buildOrderKeyboard(orderId: string) {
       [
         {
           text: "🌐 Customer Console",
-          url: "https://www.retrohub.tech/orders",
+          url: `${SITE_URL}/orders`,
         },
       ],
     ],
@@ -1679,7 +1679,7 @@ function buildGeneralKeyboard() {
       ],
       [
         { text: "👤 Talk to Human Agent", callback_data: "escalate_general" },
-        { text: "🛒 Visit Store", url: "https://www.retrohub.tech" },
+        { text: "🛒 Visit Store", url: SITE_URL },
       ],
     ],
   };
@@ -1816,7 +1816,7 @@ async function handleUpdate(update: any): Promise<Response> {
       await editMessageText(
         chatId,
         messageId,
-        `👋 <b>Back to Retro Chan!</b>\n\nI am ready to help you with orders, keys, payment guidelines, or store recommendations. What can I do for you?`,
+        `👋 <b>Back to ${BOT_NAME}!</b>\n\nI am ready to help you with orders, keys, payment guidelines, or store recommendations. What can I do for you?`,
         buildGeneralKeyboard(),
       );
       return new Response(JSON.stringify({ ok: true }), {
@@ -1925,7 +1925,7 @@ Your code is being provisioned. As soon as it's ready, it will appear here and i
 ━━━━━━━━━━━━━━━━━━
 We apologize for the inconvenience with Order <code>#${escapeHtml(orderPrefix)}</code>.
 
-All RetroHub orders are protected under our full replacement & refund policy. Tap below if you would like to connect directly with our human merchant desk!`,
+All ${STORE_NAME} orders are protected under our full replacement & refund policy. Tap below if you would like to connect directly with our human merchant desk!`,
         {
           inline_keyboard: [
             [
@@ -1960,19 +1960,19 @@ All RetroHub orders are protected under our full replacement & refund policy. Ta
 ━━━━━━━━━━━━━━━━━━
 I have notified our merchant desk! An agent will review your chat transcript and reply directly here shortly.
 
-In the meantime, feel free to send any additional screenshots or keep asking questions — Retro Chan is still here for you!`,
+In the meantime, feel free to send any additional screenshots or keep asking questions — ${BOT_NAME} is still here for you!`,
         {
           inline_keyboard: [
             [
               {
-                text: "🤖 Resume with Retro Chan AI",
+                text: `🤖 Resume with ${BOT_NAME} AI`,
                 callback_data: "resume_bot",
               },
             ],
             [
               {
                 text: "🌐 Customer Console",
-                url: "https://www.retrohub.tech/orders",
+                url: `${SITE_URL}/orders`,
               },
             ],
           ],
@@ -2012,10 +2012,10 @@ In the meantime, feel free to send any additional screenshots or keep asking que
 Instant items are fulfilled within 1–15 minutes after bKash payment verification.
 
 💳 <b>Which payment methods are accepted?</b>
-We accept exclusively bKash Send Money to 01580382868 (+1% fee).
+We accept exclusively bKash Send Money to ${BKASH_NUMBER} (+${BKASH_FEE_PERCENT}% fee).
 
 🔑 <b>Where do I find my code?</b>
-Tap "View Key / Code" in your order menu, or visit your customer console at retrohub.tech/orders.
+Tap "View Key / Code" in your order menu, or visit your customer console at ${SITE_HOST}/orders.
 
 🚨 <b>Need more help?</b>
 Tap the button below to reach our merchant specialist directly.`;
@@ -2040,7 +2040,7 @@ Tap the button below to reach our merchant specialist directly.`;
       await editMessageText(
         chatId,
         messageId,
-        `👋 <b>Welcome to Retro Hub Customer Care!</b>\n\nHow can we help you today?`,
+        `👋 <b>Welcome to ${STORE_NAME} Customer Care!</b>\n\nHow can we help you today?`,
         buildGeneralKeyboard(),
       );
       return new Response(JSON.stringify({ ok: true }), {
@@ -2115,7 +2115,7 @@ Tap the button below to reach our merchant specialist directly.`;
         inline_keyboard: [
           [
             {
-              text: "🤖 Resume with Retro Chan AI",
+              text: `🤖 Resume with ${BOT_NAME} AI`,
               callback_data: "resume_bot",
             },
           ],
@@ -2195,7 +2195,7 @@ Tap the button below to reach our merchant specialist directly.`;
 
     await sendPacedMessage(
       chatId,
-      `👋 <b>Welcome to Retro Hub Customer Care!</b>\n\nI'm Retro Chan, your 24/7 automated support concierge. I can instantly verify your order status, look up your game keys & credentials, or connect you with human support whenever needed.`,
+      `👋 <b>Welcome to ${STORE_NAME} Customer Care!</b>\n\nI'm ${BOT_NAME}, your 24/7 automated support concierge. I can instantly verify your order status, look up your game keys & credentials, or connect you with human support whenever needed.`,
       buildGeneralKeyboard(),
     );
     return new Response(JSON.stringify({ ok: true }), { headers: corsHeaders });
@@ -2265,7 +2265,7 @@ Tap the button below to reach our merchant specialist directly.`;
         `📨 <i>Your message has been forwarded to our merchant desk. An agent will reply directly to you shortly.</i>`,
         {
           inline_keyboard: [
-            [{ text: "🤖 Resume with Retro Chan AI", callback_data: "resume_bot" }],
+            [{ text: `🤖 Resume with ${BOT_NAME} AI`, callback_data: "resume_bot" }],
           ],
         },
       );

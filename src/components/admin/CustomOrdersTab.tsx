@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import { STORE } from "@/config/store";
 
 type FilterStatus = "all" | "pending" | "contacted" | "resolved" | "cancelled";
 
@@ -268,7 +269,7 @@ const CustomOrdersTab = () => {
                             Email:{" "}
                           </span>
                           <a
-                            href={`mailto:${order.email}?subject=${encodeURIComponent(`RetroHub: Order for ${order.product_name}`)}`}
+                            href={`mailto:${order.email}?subject=${encodeURIComponent(`${STORE.name}: Order for ${order.product_name}`)}`}
                             className="text-primary hover:underline font-mono text-xs break-all inline-flex items-center gap-1"
                           >
                             {order.email}

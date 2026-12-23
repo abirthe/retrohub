@@ -24,14 +24,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) — Versions fo
 
 ### Added
 
-- **24/7 AI Customer Support Bot** (`@retrochanbot`): Full `customer-bot` Supabase Edge Function powered by **xAI Grok** (`grok-beta`).
+- **24/7 AI Customer Support Bot** (`@your_support_bot`): Full `customer-bot` Supabase Edge Function powered by **xAI Grok** (`grok-beta`).
   - Natural language understanding for order inquiries, game top-up help, bKash payment walkthroughs, and product questions.
   - Instant order lookup by 6–8 char short ID, full UUID, or customer email — reveals status, items, amounts, and delivered codes.
   - Multi-turn session persistence via new `customer_support_sessions` PostgreSQL table.
   - Graceful AI-to-interactive-menu fallback when API quotas or network issues occur.
   - Deployed as `supabase/functions/customer-bot` (no JWT verification required for public customer access).
   - Automated Telegram command registration via `setMyCommands` (`/start`, `/track`, `/faq`, `/help`).
-- **Bidirectional Live Support Relay & Human Escalation Isolation**: Seamlessly connects customers in `@retrochanbot` requesting human assistance directly into the Merchant Admin Bot (`@Notifyretro_bot`).
+- **Bidirectional Live Support Relay & Human Escalation Isolation**: Seamlessly connects customers in `@your_support_bot` requesting human assistance directly into the Merchant Admin Bot (`@your_admin_bot`).
   - **Zero Interruption Invariant**: The merchant admin bot is alerted _only_ when the customer explicitly requests human assistance via interactive buttons (`escalate_*`) or human commands (`/human`, `/agent`, `/support`, `/staff`). Normal customer service inquiries never ping or bother the merchant.
   - **Dual-Engine Customer Service ft. Grok**: Powered by xAI Grok (`grok-2-latest`, `grok-2`, `grok-beta`) with a built-in high-IQ Retro Chan Natural Intelligence engine for store guidance, bKash payment walkthroughs, order lookup, and delivery timelines.
   - **Two-Way Merchant Relay**: The merchant replies directly to the customer using `/reply <chat_id> <message>`, inspects open tickets via `/tickets`, and resolves tickets with `/resolve <chat_id>` or the inline `[✅ Mark Resolved]` button. Customers can also self-resume AI support with `[🤖 Resume with Retro Chan AI]`.
@@ -131,14 +131,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) — Versions fo
 - Supabase PostgreSQL with RLS and SECURITY DEFINER RPCs
 - bKash payment flow with TrxID validation
 - Customer order dashboard with digital code reveal
-- 24/7 Telegram admin bot (`@Notifyretro_bot`) with order fulfillment commands
+- 24/7 Telegram admin bot (`@your_admin_bot`) with order fulfillment commands
 - GitHub Actions: automated 2-hour pending order reminder cron
 - Cloudflare Workers deployment with `worker.js` SPA 404 rewrite
 - Google OAuth 2.0 authentication with open-redirect protection
 - WebP hero asset (69% compression, `<link rel="preload">`)
 
-[Unreleased]: https://github.com/abirthe/retrohub/compare/v1.3.0...HEAD
-[1.3.0]: https://github.com/abirthe/retrohub/compare/v1.2.0...v1.3.0
-[1.2.0]: https://github.com/abirthe/retrohub/compare/v1.1.0...v1.2.0
-[1.1.0]: https://github.com/abirthe/retrohub/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/abirthe/retrohub/releases/tag/v1.0.0
+[Unreleased]: https://github.com/YOUR-ACCOUNT/retrohub/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/YOUR-ACCOUNT/retrohub/compare/v1.2.0...v1.3.0
+[1.2.0]: https://github.com/YOUR-ACCOUNT/retrohub/compare/v1.1.0...v1.2.0
+[1.1.0]: https://github.com/YOUR-ACCOUNT/retrohub/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/YOUR-ACCOUNT/retrohub/releases/tag/v1.0.0

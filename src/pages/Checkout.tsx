@@ -229,7 +229,7 @@ const Checkout = () => {
               size="sm"
               className="gradient-primary font-display text-xs tracking-wider shrink-0 self-start sm:self-auto"
             >
-              Sign In / Register
+              Sign in or register
             </Button>
           </div>
         )}

@@ -115,7 +115,7 @@ describe("Stock Status Helpers", () => {
 
 // ─── Open Redirect Protection ─────────────────────────────────────────────────
 describe("sanitiseReturnTo (Open Redirect Prevention)", () => {
-  const origin = "https://retrohub.tech";
+  const origin = "https://store.example.com";
 
   it("allows paths within the same origin", () => {
     expect(sanitiseReturnTo("/checkout", origin)).toBe("/checkout");

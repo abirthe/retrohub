@@ -234,7 +234,7 @@ export const ProductPurchaseCard = ({
               ) : (
                 <>
                   <ShoppingCart className="h-5 w-5" />
-                  <span>{product.in_stock === 1 ? "Buy Now - Last One!" : "Add to Cart"}</span>
+                  <span>{product.in_stock === 1 ? "Buy now – last one" : "Add to cart"}</span>
                 </>
               )}
             </Button>

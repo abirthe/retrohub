@@ -20,7 +20,7 @@
 
 ## 📖 Executive Summary
 
-**Retro Chan (@retrochanbot)** is the front-line Customer Support AI for the RetroHub commerce platform. Operating 24/7 inside Telegram, this bot handles level-1 triage, instant order tracking, digital key delivery, and comprehensive bKash payment walkthroughs — fully autonomously.
+**Retro Chan (@your_support_bot)** is the front-line Customer Support AI for the RetroHub commerce platform. Operating 24/7 inside Telegram, this bot handles level-1 triage, instant order tracking, digital key delivery, and comprehensive bKash payment walkthroughs — fully autonomously.
 
 > **Note:** For the internal staff operations bot that handles order dispatch and notifications, see the [Admin Bot (telegram-webhook) Documentation](./telegram-webhook.md).
 
@@ -58,7 +58,7 @@ Invoke-RestMethod -Uri "https://api.telegram.org/bot<YOUR_CUSTOMER_BOT_TOKEN>/se
 ```mermaid
 graph TB
     subgraph Telegram["💬 Telegram Network"]
-        Customer["Customer (@retrochanbot)"]
+        Customer["Customer (@your_support_bot)"]
         Admin["Merchant Admin Desk"]
     end
 
@@ -153,9 +153,9 @@ The zero-dependency data retrieval engine handles all 9 intent categories:
 
 - **Zero-Interruption**: The AI manages 100% of the conversation autonomously until human help is explicitly requested.
 - **Escalation Triggers**: `/human`, `/agent`, `/staff`, `/support` commands, or the `[👤 Talk to Human Agent]` inline button.
-- **Direct Storefront Deep-Links**: Supports `/start <order_id>` deep-links directly from checkout or order confirmation pages (e.g. `https://t.me/retrochanbot?start=c7c482a2`), immediately parsing the hex ID and displaying status.
+- **Direct Storefront Deep-Links**: Supports `/start <order_id>` deep-links directly from checkout or order confirmation pages (e.g. `https://t.me/your_support_bot?start=c7c482a2`), immediately parsing the hex ID and displaying status.
 - **State Machine**: Session transitions: `bot_active` → `escalated` → `agent_active` → `bot_active` (via `/resolve`).
-- **Live Two-Way Relay**: While a session is in `escalated` or `agent_active` status, all customer messages are forwarded directly to the merchant desk at `@Notifyretro_bot` with `#<chat_id>` headers, preventing AI interception.
+- **Live Two-Way Relay**: While a session is in `escalated` or `agent_active` status, all customer messages are forwarded directly to the merchant desk at `@your_admin_bot` with `#<chat_id>` headers, preventing AI interception.
 - **Staff Control**: Staff can reply directly via `/reply <chat_id> <message>` or close the issue with `/resolve <chat_id>` (or tap `[✅ Mark Resolved]`), instantly returning the customer to Retro Chan AI.
 
 ---
@@ -214,8 +214,8 @@ Ensure these are populated in your Supabase Secrets manager (`npx supabase secre
 
 | Secret | Value Type | Description |
 | :--- | :--- | :--- |
-| `CUSTOMER_BOT_TOKEN` | `string` | Primary bot token from BotFather for `@retrochanbot`. |
-| `ADMIN_BOT_TOKEN` | `string` | Merchant admin bot token for `@Notifyretro_bot` (escalation alerts). |
+| `CUSTOMER_BOT_TOKEN` | `string` | Primary bot token from BotFather for `@your_support_bot`. |
+| `ADMIN_BOT_TOKEN` | `string` | Merchant admin bot token for `@your_admin_bot` (escalation alerts). |
 | `STAFF_CHAT_ID` | `string` | Telegram Admin Chat / Group ID to route staff alert messages. |
 | `XAI_API_KEY` | `string` | xAI Grok secret API Bearer token (must start with `xai-`). |
 | `XAI_TEAM_ID` | `uuid` | Optional xAI Team/Organization ID for API scoping. |

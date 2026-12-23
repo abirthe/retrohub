@@ -87,7 +87,7 @@ serve(async (req) => {
       );
     }
 
-    const clientReturnUrl = returnUrl || "https://retrohub.store/orders";
+    const clientReturnUrl = returnUrl || `${(Deno.env.get("SITE_URL") || "").replace(/\/$/, "")}/orders`;
     const session = await stripe.checkout.sessions.create({
       ui_mode: "embedded",
       mode: "payment",

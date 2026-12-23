@@ -36,6 +36,7 @@ import {
 import { updateOrderTransactionId } from "@/lib/paymentApi";
 import type { Order, Delivery, Product } from "@/lib/types";
 import { isOrderUnpaid, isOrderExpired } from "@/lib/orderPaymentWindow";
+import { STORE } from "@/config/store";
 
 const statusStyles: Record<
   string,
@@ -289,7 +290,7 @@ const Orders = () => {
           {/* Quick Telegram Launcher in Header */}
           <div className="flex items-center gap-3">
             <a
-              href="https://t.me/retrochanbot"
+              href={STORE.supportTelegramUrl || "/orders"}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-display text-xs tracking-wider px-4 py-2.5 rounded-xl shadow-lg shadow-cyan-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"

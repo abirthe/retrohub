@@ -20,12 +20,12 @@
 
 ## 📖 Executive Summary
 
-The **Admin Webhook (`telegram-webhook`)** serves as the internal command center and mobile control terminal for the RetroHub merchant desk (`@Notifyretro_bot`). 
+The **Admin Webhook (`telegram-webhook`)** serves as the internal command center and mobile control terminal for the RetroHub merchant desk (`@your_admin_bot`). 
 
 Unlike the customer-facing AI concierge, this function is strictly role-gated for merchant operations. It provides:
 1. **Real-time Push Alerts**: Instant push alerts on smartphone/desktop for new orders, customer bKash Transaction ID submissions, duplicate payment fraud detections, unlisted custom orders, and low-inventory warnings.
 2. **Mobile ERP Terminal**: Complete suite of `/` commands allowing the merchant to verify payments, fulfill digital keys, pause orders, cancel/refund, and audit margins on-the-go without opening the web dashboard.
-3. **Bidirectional Live Support Relay**: Enables staff to view escalated customer inquiries (`/tickets`), reply directly into the customer's Telegram chat (`/reply <chat_id> <message>`), and resolve tickets (`/resolve <chat_id>`), seamlessly bridging staff with `@retrochanbot`.
+3. **Bidirectional Live Support Relay**: Enables staff to view escalated customer inquiries (`/tickets`), reply directly into the customer's Telegram chat (`/reply <chat_id> <message>`), and resolve tickets (`/resolve <chat_id>`), seamlessly bridging staff with `@your_support_bot`.
 4. **Internal Event Dispatcher**: Accepts authenticated internal HTTP `POST` requests from the RetroHub frontend and background cron runners (`deploy-pages.yml`, `pending-orders-reminder.yml`).
 
 ---
@@ -69,7 +69,7 @@ All merchant commands require the incoming Telegram chat ID to strictly match `A
 | `/custom` | `/custom` | Lists open on-demand custom procurement requests submitted via `/custom-order`. |
 | `/remind` | `/remind` | Triggers an immediate scan for pending orders older than 2 hours requiring action. |
 | `/tickets` / `/support` | `/tickets` | Lists all customer support sessions currently in `escalated` or `agent_active` state. |
-| `/reply` | `/reply <chat_id> <message>` | Relays a message directly to the customer in `@retrochanbot` and switches ticket to `agent_active`. |
+| `/reply` | `/reply <chat_id> <message>` | Relays a message directly to the customer in `@your_support_bot` and switches ticket to `agent_active`. |
 | `/resolve` | `/resolve <chat_id>` | Closes support ticket, transitions session to `bot_active`, and notifies customer that Retro Chan AI is back. |
 | `/help` | `/help` | Complete operational command reference manual. |
 
@@ -89,16 +89,16 @@ Notifications dispatched by the bot include interactive inline buttons for rapid
 
 ## 🤝 Bidirectional Live Support Relay Sequence
 
-When a customer explicitly requests human assistance in `@retrochanbot`, the two bots orchestrate a live relay:
+When a customer explicitly requests human assistance in `@your_support_bot`, the two bots orchestrate a live relay:
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Customer as Customer (@retrochanbot)
+    actor Customer as Customer (@your_support_bot)
     participant CustomerBot as customer-bot
     participant DB as PostgreSQL (customer_support_sessions)
     participant AdminBot as telegram-webhook
-    actor Admin as Merchant Desk (@Notifyretro_bot)
+    actor Admin as Merchant Desk (@your_admin_bot)
 
     Customer->>CustomerBot: Requests human agent (/human or button)
     CustomerBot->>DB: Set state = 'escalated'
@@ -137,9 +137,9 @@ Ensure these secrets are configured in Supabase (**Project Settings -> Edge Func
 
 | Secret | Value Type | Description |
 | :--- | :--- | :--- |
-| `TELEGRAM_BOT_TOKEN` | `string` | Primary token for `@Notifyretro_bot` from BotFather. |
+| `TELEGRAM_BOT_TOKEN` | `string` | Primary token for `@your_admin_bot` from BotFather. |
 | `ADMIN_CHAT_ID` | `string` | Merchant's Telegram chat or group ID. |
-| `CUSTOMER_BOT_TOKEN` | `string` | Token for `@retrochanbot`, used to relay `/reply` messages to buyers. |
+| `CUSTOMER_BOT_TOKEN` | `string` | Token for `@your_support_bot`, used to relay `/reply` messages to buyers. |
 | `TELEGRAM_WEBHOOK_SECRET` | `string` | Cryptographic secret verified against incoming Telegram webhook requests. |
 | `SUPABASE_URL` | `string` | Injected automatically by the Supabase Edge runtime. |
 | `SUPABASE_SERVICE_ROLE_KEY` | `string` | Injected automatically by the Supabase Edge runtime. |
@@ -149,4 +149,3 @@ Ensure these secrets are configured in Supabase (**Project Settings -> Edge Func
 ## 📄 License
 
 Private & Proprietary — Developed for RetroHub E-Commerce. All rights reserved.  
-© 2026 RETROHUB — Engineered by **Abir Hossain**.

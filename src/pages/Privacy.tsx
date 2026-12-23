@@ -1,9 +1,10 @@
 import ShopHeader from "@/components/layout/ShopHeader";
+import { STORE } from "@/config/store";
 
 const sections = [
   {
     title: "1. Information We Collect",
-    body: `When you create an account or place an order on RETROHUB, we may collect the following information:
+    body: `When you create an account or place an order on ${STORE.legalName}, we may collect the following information:
 • Email address (used for account authentication, order confirmations, and delivery codes)
 • Full name (optionally provided during sign-up)
 • Payment transaction reference IDs (we never store card numbers or banking credentials)
@@ -26,7 +27,7 @@ const sections = [
   },
   {
     title: "4. Third-Party Services",
-    body: `RETROHUB integrates with the following third-party services:
+    body: `${STORE.legalName} integrates with the following third-party services:
 • Supabase — database, authentication, and edge functions
 • Google OAuth — optional sign-in via your Google account
 • Resend — transactional email delivery
@@ -41,7 +42,7 @@ Each service operates under its own privacy policy. We do not sell or share your
   },
   {
     title: "6. Cookies & Local Storage",
-    body: `RETROHUB uses browser localStorage to maintain your authentication session and shopping cart state. No third-party tracking cookies are used. Session data is cleared when you sign out.`,
+    body: `${STORE.legalName} uses browser localStorage to maintain your authentication session and shopping cart state. No third-party tracking cookies are used. Session data is cleared when you sign out.`,
   },
   {
     title: "7. Your Rights",
@@ -51,7 +52,7 @@ Each service operates under its own privacy policy. We do not sell or share your
 • Request deletion of your account and associated data
 • Withdraw consent for data processing at any time
 
-To exercise any of these rights, contact us at support@retrohub.tech.`,
+To exercise any of these rights, contact us at ${STORE.supportEmail || "the contact page"}.`,
   },
   {
     title: "8. Data Retention",
@@ -59,15 +60,15 @@ To exercise any of these rights, contact us at support@retrohub.tech.`,
   },
   {
     title: "9. Children's Privacy",
-    body: `RETROHUB is not directed at children under the age of 13. We do not knowingly collect personal information from children. If you believe a child has provided us with personal information, please contact us immediately.`,
+    body: `${STORE.legalName} is not directed at children under the age of 13. We do not knowingly collect personal information from children. If you believe a child has provided us with personal information, please contact us immediately.`,
   },
   {
     title: "10. Changes to This Policy",
-    body: `We may update this Privacy Policy from time to time. We will notify users of significant changes via email or a prominent notice on the site. Your continued use of RETROHUB after any changes constitutes acceptance of the updated policy.`,
+    body: `We may update this Privacy Policy from time to time. We will notify users of significant changes via email or a prominent notice on the site. Your continued use of ${STORE.legalName} after any changes constitutes acceptance of the updated policy.`,
   },
   {
     title: "11. Contact Us",
-    body: `If you have any questions about this Privacy Policy or how we handle your data, please contact us at:\n\nEmail: support@retrohub.tech\nWebsite: https://retrohub.tech`,
+    body: `If you have any questions about this Privacy Policy or how we handle your data, please contact us at:\n\nEmail: ${STORE.supportEmail || "the contact page"}\nWebsite: ${STORE.siteUrl}`,
   },
 ];
 
@@ -97,14 +98,14 @@ const Privacy = () => {
             <span className="text-foreground font-medium">September 2026</span>
           </p>
           <p className="text-muted-foreground leading-relaxed pt-2">
-            RETROHUB ("we", "us", "our") is committed to protecting your
+            {STORE.legalName} ("we", "us", "our") is committed to protecting your
             privacy. This Privacy Policy explains how we collect, use, store,
             and protect your personal information when you use our platform at{" "}
             <a
-              href="https://retrohub.tech"
+              href={STORE.siteUrl}
               className="text-primary hover:underline"
             >
-              retrohub.tech
+              {STORE.siteHost}
             </a>
             .
           </p>
@@ -126,8 +127,7 @@ const Privacy = () => {
 
         {/* Footer note */}
         <div className="mt-16 pt-8 border-t border-white/10 text-center text-xs text-muted-foreground">
-          © 2026 RETROHUB. Dev by{" "}
-          <span className="text-primary font-semibold">ABIR HOSSAIN</span>
+          © {new Date().getFullYear()} {STORE.legalName}
         </div>
       </main>
     </div>

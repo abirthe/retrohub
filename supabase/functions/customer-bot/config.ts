@@ -26,3 +26,14 @@ export const corsHeaders = {
   "Access-Control-Allow-Headers":
     "authorization, x-client-info, apikey, content-type",
 };
+
+// The business running the store. Set these as function secrets (see docs/); nothing seller-specific is built in.
+export const SITE_URL = (Deno.env.get("SITE_URL") || "").replace(/\/$/, "");
+export const SITE_HOST = SITE_URL.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+export const STORE_NAME = Deno.env.get("STORE_NAME") || "RetroHub";
+/** The support bot's name in its replies, e.g. "Mia" or "Pixel Vault Support". */
+export const BOT_NAME = Deno.env.get("SUPPORT_BOT_NAME") || "Retro Chan";
+export const BKASH_NUMBER = Deno.env.get("BKASH_NUMBER") || "";
+export const BKASH_FEE_PERCENT = Number(Deno.env.get("BKASH_FEE_PERCENT") || "1");
+/** Telegram username of the customer bot, without the @ (used in deep links). */
+export const CUSTOMER_BOT_USERNAME = (Deno.env.get("CUSTOMER_BOT_USERNAME") || "").replace(/^@/, "");

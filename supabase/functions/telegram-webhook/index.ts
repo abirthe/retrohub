@@ -1,6 +1,9 @@
 // @ts-nocheck
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
 import { 
+  SITE_URL,
+  STORE_NAME,
+  BOT_NAME,
   supabase, 
   corsHeaders, 
   SUPABASE_ANON_KEY, 
@@ -82,7 +85,7 @@ serve(async (req: Request) => {
           `• Deliver: <code>/deliver ${shortId} CODE</code>\n` +
           `• Inspect: <code>/order ${shortId}</code>\n` +
           `• Cancel:  <code>/cancel ${shortId} Out of stock</code>\n\n` +
-          `🔗 <a href="https://retrohub.tech/admin">Go to Admin Dashboard</a>`
+          `🔗 <a href="${SITE_URL}/admin">Go to Admin Dashboard</a>`
 
         const reply_markup = {
           inline_keyboard: [
@@ -147,7 +150,7 @@ serve(async (req: Request) => {
                  `   ❌ Cancel:  <code>/cancel ${shortId} Invalid Trx</code>\n\n`
         })
 
-        msg += `🔗 <a href="https://retrohub.tech/admin">Review in Admin Dashboard</a>`
+        msg += `🔗 <a href="${SITE_URL}/admin">Review in Admin Dashboard</a>`
 
         const inline_keyboard = orderList.map((id: string) => {
           const shortId = id.substring(0, 8)
@@ -173,7 +176,7 @@ serve(async (req: Request) => {
           `📦 <b>Product:</b> ${escapeHtml(productName)}\n` +
           `💻 <b>Platform:</b> ${escapeHtml(platform)}\n` +
           `📋 <b>Details:</b> ${escapeHtml(details || 'None')}\n\n` +
-          `🔗 <a href="https://retrohub.tech/admin">Go to Admin Dashboard</a>`
+          `🔗 <a href="${SITE_URL}/admin">Go to Admin Dashboard</a>`
 
         await sendMessage(ADMIN_CHAT_ID, msg)
 
@@ -304,17 +307,17 @@ serve(async (req: Request) => {
 
           await sendCustomerBotMessage(
             targetChatId,
-            `✅ <b>Support Inquiry Resolved</b>\n\nYour support ticket has been closed by our merchant desk. Retro Chan is back to assist you anytime!`,
+            `✅ <b>Support Inquiry Resolved</b>\n\nYour support ticket has been closed by our merchant desk. ${BOT_NAME} is back to assist you anytime!`,
             {
               inline_keyboard: [
                 [
                   { text: '📦 Track My Order', callback_data: 'prompt_order' },
-                  { text: '🛒 Visit Store', url: 'https://www.retrohub.tech' },
+                  { text: '🛒 Visit Store', url: SITE_URL },
                 ],
               ],
             }
           )
-          await sendMessage(chatId, `✅ Session for Chat <code>${targetChatId}</code> marked resolved and returned to Retro Chan AI.`)
+          await sendMessage(chatId, `✅ Session for Chat <code>${targetChatId}</code> marked resolved and returned to ${BOT_NAME} AI.`)
           await answerCallbackQuery(cq.id, 'Session Resolved')
         } else {
           await answerCallbackQuery(cq.id, 'Invalid Chat ID', true)
@@ -355,7 +358,7 @@ serve(async (req: Request) => {
     // Command Router
     // -------------------------------------------------------------
     if (text === '/start' || text === '/help') {
-      const helpMsg = `🤖 <b>RetroHub Merchant Command Center</b>\n\n` +
+      const helpMsg = `🤖 <b>${STORE_NAME} Merchant Command Center</b>\n\n` +
         `📦 <b>Order Management:</b>\n` +
         `• <code>/orders</code> - View pending & unfulfilled orders\n` +
         `• <code>/order [id]</code> - Inspect full order details\n` +
@@ -788,10 +791,10 @@ serve(async (req: Request) => {
         await sendMessage(chatId, '⚠️ <b>Usage:</b> <code>/reply [chat_id] [message]</code>\n<i>Example:</i> <code>/reply 123456789 Hello, your order is being processed!</code>')
       } else {
         const numericChatId = Number(targetChatId)
-        const customerText = `👨‍💻 <b>RetroHub Support Desk:</b>\n\n${escapeHtml(replyMsg)}`
+        const customerText = `👨‍💻 <b>${STORE_NAME} Support Desk:</b>\n\n${escapeHtml(replyMsg)}`
         const customerKeyboard = {
           inline_keyboard: [
-            [{ text: '🤖 Resume with Retro Chan AI', callback_data: 'resume_bot' }],
+            [{ text: `🤖 Resume with ${BOT_NAME} AI`, callback_data: 'resume_bot' }],
           ],
         }
 
@@ -820,7 +823,7 @@ serve(async (req: Request) => {
 
           await sendMessage(chatId, `📨 <b>Reply Sent!</b>\nDelivered to Customer Chat <code>${escapeHtml(targetChatId)}</code>.`)
         } else {
-          await sendMessage(chatId, `❌ Failed to deliver message to Chat <code>${escapeHtml(targetChatId)}</code>. Please verify that the customer has interacted with @retrochanbot.`)
+          await sendMessage(chatId, `❌ Failed to deliver message to Chat <code>${escapeHtml(targetChatId)}</code>. Please verify that the customer has started a chat with your customer support bot.`)
         }
       }
     }
@@ -841,17 +844,17 @@ serve(async (req: Request) => {
 
         await sendCustomerBotMessage(
           targetChatId,
-          `✅ <b>Support Ticket Resolved</b>\n\nYour support session has been closed by our merchant desk. Retro Chan is back to assist you!`,
+          `✅ <b>Support Ticket Resolved</b>\n\nYour support session has been closed by our merchant desk. ${BOT_NAME} is back to assist you!`,
           {
             inline_keyboard: [
               [
                 { text: '📦 Track My Order', callback_data: 'prompt_order' },
-                { text: '🛒 Visit Store', url: 'https://www.retrohub.tech' },
+                { text: '🛒 Visit Store', url: SITE_URL },
               ],
             ],
           }
         )
-        await sendMessage(chatId, `✅ Session for Chat <code>${escapeHtml(targetChatId)}</code> marked resolved and returned to Retro Chan AI.`)
+        await sendMessage(chatId, `✅ Session for Chat <code>${escapeHtml(targetChatId)}</code> marked resolved and returned to ${BOT_NAME} AI.`)
       }
     }
     else {

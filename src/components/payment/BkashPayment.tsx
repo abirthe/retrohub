@@ -3,6 +3,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
+import { STORE } from "@/config/store";
 
 const BkashPayment = () => {
   const { toast } = useToast();
@@ -28,16 +29,19 @@ const BkashPayment = () => {
           </Label>
           <div className="flex items-center gap-2 mt-1">
             <code className="text-2xl font-mono font-bold text-primary tracking-wider">
-              01580382868
+              {STORE.bkash.number || "Not set up yet"}
             </code>
+            {STORE.bkash.number && (
             <Button
               variant="ghost"
               size="icon"
               className="h-8 w-8 text-muted-foreground hover:text-white"
-              onClick={() => handleCopy("01580382868", "Bkash Number")}
+              aria-label="Copy bKash number"
+              onClick={() => handleCopy(STORE.bkash.number, "bKash number")}
             >
               <Copy className="w-4 h-4" />
             </Button>
+            )}
           </div>
         </div>
 
@@ -53,7 +57,7 @@ const BkashPayment = () => {
             </li>
             <li>
               Please add{" "}
-              <span className="text-accent font-bold">1% charge</span> to the
+              <span className="text-accent font-bold">{STORE.bkash.feePercent}% charge</span> to the
               total amount.
             </li>
             <li>Use your Order ID as reference.</li>

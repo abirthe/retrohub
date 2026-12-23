@@ -1,3 +1,4 @@
+import { STORE } from "@/config/store";
 export function generateOrderEmailTemplate(
   order: {
     id: string;
@@ -13,8 +14,8 @@ export function generateOrderEmailTemplate(
   const orderId = order.id.slice(0, 8).toUpperCase();
   const title = order.products?.title || "Your Product";
   const price = Number(order.total).toFixed(2);
-  let subject = `Order Update: #${orderId} - RetroHub`;
-  let body = `Hello,\n\nHere is an update regarding your recent order on RetroHub.\n\nOrder Details:\n- Order ID: #${orderId}\n- Product: ${title}\n- Amount: ৳${price}\n\n`;
+  let subject = `Order Update: #${orderId} - ${STORE.name}`;
+  let body = `Hello,\n\nHere is an update regarding your recent order on ${STORE.name}.\n\nOrder Details:\n- Order ID: #${orderId}\n- Product: ${title}\n- Amount: ৳${price}\n\n`;
 
   switch (status) {
     case "pending":
@@ -35,7 +36,7 @@ export function generateOrderEmailTemplate(
         });
         body += `\nPlease redeem the key or follow the instructions provided above.\n`;
       }
-      body += `\nThank you for shopping with RetroHub!`;
+      body += `\nThank you for shopping with ${STORE.name}!`;
       break;
     case "cancelled":
       subject = `Order Cancelled: #${orderId}`;
@@ -56,10 +57,10 @@ export function generateOrderEmailTemplate(
       body += `\nPlease reply to this email if you can help us resolve this faster.`;
       break;
     default:
-      body += `Your order status is now: ${status}.\n\nThank you for shopping with RetroHub.`;
+      body += `Your order status is now: ${status}.\n\nThank you for shopping with ${STORE.name}.`;
   }
 
-  body += `\n\nBest regards,\nThe RetroHub Team\nhttps://retrohub.store`;
+  body += `\n\nBest regards,\nThe ${STORE.name} Team\n${STORE.siteUrl}`;
 
   return `mailto:${customerEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

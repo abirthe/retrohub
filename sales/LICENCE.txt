@@ -1,0 +1,30 @@
+RETROHUB LICENCE
+
+Copyright (c) 2026 the seller named on your purchase receipt. All rights reserved.
+
+1. What you bought. One licence key lets one store (one Supabase project) run RetroHub
+   for one business, including commercial use and your own branding. Each further
+   store or Supabase project needs its own key.
+
+2. Moving the key. Release it first (npm run licence -- --release). The licence server
+   allows 3 moves in 30 days.
+
+3. What you may do. Run it on your own accounts (Supabase, Cloudflare, Telegram), change
+   its settings, catalogue, wording, design and code for your own use.
+
+4. What you may not do. Sell, share, publish or give away the software or your key;
+   remove or bypass the licence check; offer it to others as a hosted service without
+   a separate agreement.
+
+5. Products, payments and customers. You are responsible for the products you sell
+   (including that you may sell them and may use their images), for your payment
+   arrangements (bKash, bank transfer, Stripe), for your customers' data, and for
+   consumer and tax rules where you trade. RetroHub records orders and payment claims;
+   it does not hold money.
+
+6. Updates and support. Updates and support for the period and level of the tier you
+   bought, as shown on the product page at the time of purchase (12 months of updates
+   if no tier is stated).
+
+7. Refunds. As stated in the refund policy on the product page. A refunded key stops
+   new builds at their next check; a store that is already deployed keeps running.

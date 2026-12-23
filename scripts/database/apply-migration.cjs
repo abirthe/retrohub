@@ -27,7 +27,8 @@ if (fs.existsSync(envPath)) {
 }
 
 const SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
-const HOST = "ejglirzvcsshsmnmvxvv.supabase.co";
+const HOST = (process.env.VITE_SUPABASE_URL || process.env.SUPABASE_URL || "").replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+if (!HOST) { console.error("Set VITE_SUPABASE_URL in .env first."); process.exit(1); }
 
 function post(path, bodyObj) {
   return new Promise((resolve, reject) => {
@@ -122,7 +123,7 @@ $$;
     "REQUIRED ACTION: Please run this SQL in the Supabase Dashboard SQL Editor:\n",
   );
   process.stdout.write(
-    "  https://supabase.com/dashboard/project/ejglirzvcsshsmnmvxvv/sql/new\n\n",
+    "  https://supabase.com/dashboard (your project > SQL Editor)\n\n",
   );
 
   const migPath = path.join(

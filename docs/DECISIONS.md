@@ -45,4 +45,4 @@ This log records major non-obvious engineering decisions and rationale to preser
   - Implemented a composite weighted scoring formula (0–100+ pts) across exact match (+50), prefix (+35), substring (+25), platform intent (+20), category match (+15), trigram fuzzy similarity (up to 15), and stock boost (+10 if `in_stock > 0`).
   - Added [supabase/migrations/20261009000000_upgrade_product_search_scoring.sql](file:///d:/retrohub/supabase/migrations/20261009000000_upgrade_product_search_scoring.sql).
   - Updated `@/lib/productApi.ts` to preserve RPC relevance ranks across storefront pagination and filters.
-* **Impact:** High-precision search across the storefront and both Telegram bots (`@retrochanbot`, `@Notifyretro_bot`); in-stock items always rank above out-of-stock items on equal relevance.
+* **Impact:** High-precision search across the storefront and both Telegram bots (`@your_support_bot`, `@your_admin_bot`); in-stock items always rank above out-of-stock items on equal relevance.

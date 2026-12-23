@@ -119,7 +119,7 @@ const Index = () => {
     });
   };
 
-  const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage } =
+  const { data, isLoading, isError, refetch, isRefetching, isFetchingNextPage, hasNextPage, fetchNextPage } =
     useProducts({
       search: debouncedSearch,
       activeCategory,
@@ -167,19 +167,22 @@ const Index = () => {
                 const Icon = activeCat.icon;
                 return <Icon className={cn("w-5 h-5", activeCat.color)} />;
               })()}
-              {activeCategory === "all" ? "All Products" : activeCat.label}
+              {activeCategory === "all" ? "All products" : activeCat.label}
             </h2>
-            <span className="text-xs text-muted-foreground font-mono">
-              {totalCount.toLocaleString()} products
-            </span>
+            {!isLoading && !isError && (
+              <span className="text-xs text-muted-foreground font-mono" aria-live="polite">
+                {totalCount.toLocaleString()} {totalCount === 1 ? "product" : "products"}
+              </span>
+            )}
           </div>
 
           <div className="space-y-8">
             <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
-              {isLoading
+              {isLoading && !isError
                 ? Array.from({ length: 8 }).map((_, i) => (
                     <div
                       key={i}
+                      aria-hidden="true"
                       className="rounded-xl bg-card/60 border border-white/5 overflow-hidden animate-pulse flex flex-col justify-between"
                       style={{ minHeight: "270px" }}
                     >
@@ -213,22 +216,48 @@ const Index = () => {
                   {isFetchingNextPage ? (
                     <div className="flex items-center gap-2">
                       <div className="w-4 h-4 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-                      Loading more...
+                      Loading more…
                     </div>
                   ) : (
-                    "Load More"
+                    "Load more products"
                   )}
                 </Button>
               </div>
             )}
           </div>
 
-          {!isLoading && allProducts.length === 0 && (
-            <div className="text-center py-32 text-muted-foreground bg-card/30 rounded-2xl border border-white/5 border-dashed">
-              <p className="font-display tracking-wider text-xl mb-2">
+          {isError && (
+            <div role="alert" className="text-center py-24 text-muted-foreground bg-card/30 rounded-2xl border border-white/5 border-dashed">
+              <p className="font-display tracking-wider text-xl mb-2 text-foreground">
+                The catalogue didn't load
+              </p>
+              <p className="text-sm">Check your connection, then try again.</p>
+              <Button
+                variant="outline"
+                className="mt-6 border-primary/30 text-primary hover:bg-primary/10"
+                onClick={() => refetch()}
+                disabled={isRefetching}
+              >
+                {isRefetching ? "Trying again…" : "Try again"}
+              </Button>
+            </div>
+          )}
+
+          {!isLoading && !isError && allProducts.length === 0 && !search && activeCategory === "all" && (
+            <div className="text-center py-24 text-muted-foreground bg-card/30 rounded-2xl border border-white/5 border-dashed">
+              <p className="font-display tracking-wider text-xl mb-2 text-foreground">
+                No products yet
+              </p>
+              <p className="text-sm">New products will appear here as soon as they are added.</p>
+            </div>
+          )}
+
+          {!isLoading && !isError && allProducts.length === 0 && (search || activeCategory !== "all") && (
+            <div role="status" className="text-center py-24 text-muted-foreground bg-card/30 rounded-2xl border border-white/5 border-dashed">
+              <p className="font-display tracking-wider text-xl mb-2 text-foreground">
                 No products found
               </p>
-              <p className="text-sm">Try adjusting your search or filters.</p>
+              <p className="text-sm">Try a different search or another category.</p>
               <Button
                 id="clear-filters-btn"
                 variant="outline"
@@ -238,7 +267,7 @@ const Index = () => {
                   setActiveCategory("all");
                 }}
               >
-                Clear Filters
+                Clear filters
               </Button>
             </div>
           )}

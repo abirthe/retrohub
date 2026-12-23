@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { STORE } from "@/config/store";
 
 export async function generateFulfillmentEmail(
   orderId: string,
@@ -21,7 +22,7 @@ Instructions:
 2. Thank them for their purchase.
 3. Clearly provide their Game Key / Code.
 4. ${isDelayed ? "The order was slightly delayed. Politely apologize for the wait and tell them not to panic, we are always here to help." : "Keep it standard and brief."}
-5. End with a warm sign-off from "RetroHub Support".
+5. End with a warm sign-off from "${STORE.name} Support".
 
 Write ONLY the email body in plain text (no markdown formatting, no JSON, no extra conversational text).`;
 

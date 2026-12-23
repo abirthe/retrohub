@@ -9,6 +9,13 @@ const BackgroundAnimation: React.FC = () => {
     const video = videoRef.current;
     if (!video) return;
 
+    // Respect the OS "reduce motion" setting: keep the still poster, never start the loop.
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      video.removeAttribute("autoplay");
+      video.pause();
+      return;
+    }
+
     // 1. Strict cross-browser muted attributes for unconditional autoplay clearance
     // Required by iOS Safari, Chrome MEI, Android Chrome, and Firefox
     video.defaultMuted = true;

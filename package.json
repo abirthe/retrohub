@@ -2,21 +2,25 @@
   "name": "retrohub",
   "private": true,
   "version": "1.3.0",
-  "description": "RETROHUB - Game Keys & Top-ups E-commerce Platform. Dev by ABIR HOSSAIN",
+  "description": "RETROHUB - Game Keys & Top-ups E-commerce Platform",
   "type": "module",
   "engines": {
     "node": ">=22.0.0"
   },
   "scripts": {
     "dev": "vite",
-    "prebuild": "node -e \"const fs = require('fs'); if (fs.existsSync('dist')) fs.rmSync('dist', { recursive: true, force: true }); ['dist/_redirects', '_redirects', 'public/_redirects'].forEach(f => { if (fs.existsSync(f)) try { fs.rmSync(f, { recursive: true, force: true }); } catch(e){} });\"",
+    "prebuild": "node scripts/licence-check.mjs && node -e \"const fs = require('fs'); if (fs.existsSync('dist')) fs.rmSync('dist', { recursive: true, force: true }); ['dist/_redirects', '_redirects', 'public/_redirects'].forEach(f => { if (fs.existsSync(f)) try { fs.rmSync(f, { recursive: true, force: true }); } catch(e){} });\"",
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "deploy:worker": "npm run build ; npx wrangler deploy",
     "lint": "eslint .",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "licence": "node scripts/licence-check.mjs",
+    "test:licence": "node --test scripts/licence-check.test.mjs",
+    "package": "node scripts/package.mjs"
   },
   "allowScripts": {
     "@swc/core": true,

@@ -12,7 +12,7 @@ jobs:
     steps:
       - name: Trigger Pending Orders Check
         run: |
-          curl -s -X POST "https://ejglirzvcsshsmnmvxvv.supabase.co/functions/v1/telegram-webhook" \
+          curl -s -X POST "${{ vars.VITE_SUPABASE_URL }}/functions/v1/telegram-webhook" \
             -H "Content-Type: application/json" \
-            -H "apikey: sb_publishable_fcrxfiKh0OQeS5y9xONqsg_NE27fwVi" \
+            -H "apikey: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}" \
             -d '{"action": "check_pending"}'

@@ -251,7 +251,7 @@ To achieve autonomous operations for a solo merchant, RetroHub separates custome
                           ▼                              ▼
              ┌────────────────────────┐      ┌────────────────────────┐
              │ AI Customer Bot        │      │ Merchant Admin Bot     │
-             │ @retrochanbot          │      │ @Notifyretro_bot       │
+             │ @your_support_bot          │      │ @your_admin_bot       │
              └───────────┬────────────┘      └───────────┬────────────┘
                          │                               │
             ┌────────────┴────────────┐     ┌────────────┴────────────┐
@@ -262,21 +262,21 @@ To achieve autonomous operations for a solo merchant, RetroHub separates custome
             └─────────────────────────┘     └─────────────────────────┘
 ```
 
-### 1. 24/7 AI Customer Support Bot (`@retrochanbot`)
+### 1. 24/7 AI Customer Support Bot (`@your_support_bot`)
 
 - **Edge Function**: `supabase/functions/customer-bot`
 - **Audience**: Public storefront visitors and buyers.
 - **Capabilities**:
   - **Dual-Engine Intelligence**:
     - **Engine A (xAI Grok)**: Powered by `grok-2-latest` (with `grok-2` and `grok-beta` fallback) for conversational NLP, live order context injection, regional platform guidance, and empathetic problem solving.
-    - **Engine B (Retro Chan Natural Intelligence Engine)**: Built-in local high-IQ knowledge engine providing sub-second answers on bKash payments (`01580382868`, 1% fee), instant delivery (1–15 min), order tracking, catalog highlights, and genuine key guarantees.
+    - **Engine B (Retro Chan Natural Intelligence Engine)**: Built-in local high-IQ knowledge engine providing sub-second answers on bKash payments (`01XXXXXXXXX`, 1% fee), instant delivery (1–15 min), order tracking, catalog highlights, and genuine key guarantees.
   - **Zero-Interruption Invariant**: The merchant admin bot is **only alerted when a customer explicitly requests human assistance** (via `[👤 Talk to Human Agent]`, `/human`, `/agent`, `/support`, `/staff`). General inquiries, status checks, and payment walkthroughs never ping or bother the merchant desk.
   - **Instant Order Status**: Customers send a 6–8 character short ID, full 36-character UUID, or account email to look up order progress and retrieve fulfilled license keys.
-  - **Payment Walkthrough**: Step-by-step guidance on bKash Send Money to `01580382868`, clarifying the 1.0% charge formula and TrxID submission at `/payment`.
+  - **Payment Walkthrough**: Step-by-step guidance on bKash Send Money to `01XXXXXXXXX`, clarifying the 1.0% charge formula and TrxID submission at `/payment`.
   - **Session Persistence**: Multi-turn support sessions stored in `customer_support_sessions` with automated 20-message memory.
   - **Self-Resume & Cancellation**: Customers can tap `[🤖 Resume with Retro Chan AI]` at any time to return to autonomous AI mode.
 
-### 2. Merchant Operations & Alert Bot (`@Notifyretro_bot`)
+### 2. Merchant Operations & Alert Bot (`@your_admin_bot`)
 
 - **Edge Function**: `supabase/functions/telegram-webhook`
 - **Audience**: Solo merchant operator only (strictly role-gated by `ADMIN_CHAT_ID`).
@@ -292,7 +292,7 @@ To achieve autonomous operations for a solo merchant, RetroHub separates custome
     - `/hold [id] [reason]` — Place order on hold
     - `/refund [id] [reason]` — Mark order as refunded
     - `/tickets` or `/support` — View open customer support tickets
-    - `/reply [chat_id] [msg]` — Reply directly to customer via `@retrochanbot`
+    - `/reply [chat_id] [msg]` — Reply directly to customer via `@your_support_bot`
     - `/resolve [chat_id]` — Resolve support ticket & return customer to AI
     - `/summary` — Daily revenue & profit metrics
     - `/stock [search]` — Live inventory health report
@@ -304,13 +304,13 @@ To achieve autonomous operations for a solo merchant, RetroHub separates custome
 ### 3. Bidirectional Live Support Relay (Human Assistance Bridge)
 
 ```
-Customer in @retrochanbot ──(explicit human request)──► Alert in @Notifyretro_bot
-Customer in @retrochanbot ◄──(/reply <chat_id> <msg>)── Admin in @Notifyretro_bot
-Customer in @retrochanbot ◄──(/resolve <chat_id>)────── Admin in @Notifyretro_bot (Back to AI)
+Customer in @your_support_bot ──(explicit human request)──► Alert in @your_admin_bot
+Customer in @your_support_bot ◄──(/reply <chat_id> <msg>)── Admin in @your_admin_bot
+Customer in @your_support_bot ◄──(/resolve <chat_id>)────── Admin in @your_admin_bot (Back to AI)
 ```
 
 - **Seamless Escalation**: The merchant is alerted directly on their smartphone with the customer's name, chat ID, linked order, and trigger reason.
-- **Direct Two-Way Chat**: Admin sends `/reply <chat_id> <message>` or taps the inline reply button; the customer receives it instantly from `@retrochanbot` as `👨‍💻 RetroHub Support Specialist`.
+- **Direct Two-Way Chat**: Admin sends `/reply <chat_id> <message>` or taps the inline reply button; the customer receives it instantly from `@your_support_bot` as `👨‍💻 RetroHub Support Specialist`.
 - **One-Touch Resolution**: Admin sends `/resolve <chat_id>` or taps `Mark Resolved` to transition the customer back to Retro Chan AI. Customer can also self-resume anytime via `[🤖 Resume with Retro Chan AI]`.
 
 ---
@@ -343,7 +343,7 @@ Customer in @retrochanbot ◄──(/resolve <chat_id>)────── Admin 
 | :---------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------- |
 | **New Payment Received**      | Check bKash app $\rightarrow$ Send <code>/verify &lt;id&gt;</code> via Telegram or validate in `/admin`.                                                                                                             | Under 5 minutes                          |
 | **Fulfill Digital Key**       | Send <code>/deliver &lt;id&gt; &lt;code&gt;</code> in Telegram or click **Fulfill** in `/admin`.                                                                                                                     | Instant (Automatic) / Under 15m (Manual) |
-| **Customer Support Inquiry**  | AI Bot (`@retrochanbot`) answers 95% of questions automatically; for human escalations, reply directly from `@Notifyretro_bot` using <code>/reply &lt;chat_id&gt; &lt;msg&gt;</code> or tap-to-reply inline buttons. | Instant (AI) / Under 5m (Human)          |
+| **Customer Support Inquiry**  | AI Bot (`@your_support_bot`) answers 95% of questions automatically; for human escalations, reply directly from `@your_admin_bot` using <code>/reply &lt;chat_id&gt; &lt;msg&gt;</code> or tap-to-reply inline buttons. | Instant (AI) / Under 5m (Human)          |
 | **Cancel Fraud / Failed Trx** | Send <code>/cancel &lt;id&gt; [reason]</code> via Telegram (auto-releases keys and notifies audit log).                                                                                                              | Under 5 minutes                          |
 | **Invalid Customer UID**      | Send <code>/hold &lt;id&gt; [reason]</code> in Telegram or click **Hold Order** in `/admin`.                                                                                                                         | Under 10 minutes                         |
 | **Restock Digital Inventory** | Send <code>/stock</code> to inspect low stock $\rightarrow$ Adjust in `/admin` or run seeding scripts.                                                                                                               | As stock depletes                        |

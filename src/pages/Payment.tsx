@@ -37,6 +37,7 @@ import {
   PaymentOrderSummary,
   type OrderSummaryItem,
 } from "@/components/payment";
+import { STORE } from "@/config/store";
 
 interface OrderDetail extends OrderSummaryItem {
   status: string;
@@ -153,7 +154,7 @@ const Payment = () => {
 
   // Pricing calculations
   const bkashCharge = useMemo(() => {
-    return Math.round(effectiveTotalPrice * 0.01 * 100) / 100;
+    return Math.round(effectiveTotalPrice * (STORE.bkash.feePercent / 100) * 100) / 100;
   }, [effectiveTotalPrice]);
 
   const finalBkashTotal = useMemo(() => {
@@ -403,15 +404,16 @@ const Payment = () => {
                               <Smartphone className="w-3.5 h-3.5 mr-1.5" />
                               Pay with bKash (No Minimum)
                             </Button>
-                            <Link to="/checkout">
-                              <Button
-                                size="sm"
-                                variant="outline"
-                                className="border-amber-500/30 text-amber-300 hover:bg-amber-500/10 text-xs"
-                              >
+                            <Button
+                              asChild
+                              size="sm"
+                              variant="outline"
+                              className="border-amber-500/30 text-amber-300 hover:bg-amber-500/10 text-xs"
+                            >
+                              <Link to="/checkout">
                                 Add More Items
-                              </Button>
-                            </Link>
+                              </Link>
+                            </Button>
                           </div>
                         </div>
                       ) : (

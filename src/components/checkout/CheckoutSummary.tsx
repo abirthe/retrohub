@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Checkbox } from "@/components/ui/checkbox";
+import { STORE } from "@/config/store";
 
 export interface CheckoutSummaryProps {
   totalPrice: number;
@@ -92,7 +93,7 @@ export const CheckoutSummary = ({
           >
             <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
             <LogIn className="h-4 w-4" />
-            Sign In to Complete Order
+            Sign in to complete order
           </Button>
         ) : (
           <Button
@@ -119,7 +120,7 @@ export const CheckoutSummary = ({
         <div className="rounded-lg bg-secondary/30 p-3.5 space-y-2 border border-white/5">
           <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
             <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-            <span>RETROHUB Store Assurances</span>
+            <span>{STORE.name} store assurances</span>
           </div>
           <p className="text-[11px] text-muted-foreground leading-relaxed">
             100% genuine digital codes with instant automated delivery. Verified
@@ -127,12 +128,12 @@ export const CheckoutSummary = ({
             <strong className="text-pink-400">bKash</strong>. Need assistance?
             Contact our{" "}
             <a
-              href="https://t.me/retrochanbot"
+              href={STORE.supportTelegramUrl || "/orders"}
               target="_blank"
               rel="noopener noreferrer"
               className="text-cyan-400 hover:underline"
             >
-              24/7 Telegram Concierge
+              24/7 Telegram concierge
             </a>
             .
           </p>

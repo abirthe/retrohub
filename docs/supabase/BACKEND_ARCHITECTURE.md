@@ -28,8 +28,8 @@ Comprehensive technical documentation for RetroHub's database schema, versioned 
 ```
 supabase/
 ├── functions/
-│   ├── customer-bot/            # 24/7 AI Customer Support Bot (Retro Chan @retrochanbot)
-│   ├── telegram-webhook/        # 24/7 Merchant Admin Bot (@Notifyretro_bot)
+│   ├── customer-bot/            # 24/7 AI Customer Support Bot (Retro Chan @your_support_bot)
+│   ├── telegram-webhook/        # 24/7 Merchant Admin Bot (@your_admin_bot)
 │   ├── send-order-email/        # Resend order fulfillment email edge function
 │   ├── generate-ai-text/        # xAI Grok secure text generation proxy
 │   └── create-checkout-session/ # Stripe hosted card checkout session handler
@@ -41,7 +41,7 @@ supabase/
 
 ## ⚡ Edge Functions Overview
 
-### 1. `customer-bot` — AI Customer Support Bot (`@retrochanbot`)
+### 1. `customer-bot` — AI Customer Support Bot (`@your_support_bot`)
 
 A public-facing Telegram support agent powered by a **Dual-Engine Architecture**: **xAI Grok** (`grok-2-latest`, `grok-2`, `grok-beta`) combined with a built-in **Retro Chan Natural Intelligence Engine**, connected directly to the RetroHub PostgreSQL database.
 
@@ -50,7 +50,7 @@ A public-facing Telegram support agent powered by a **Dual-Engine Architecture**
   - **Secondary (Retro Chan Natural Intelligence Engine)**: High-speed local store intelligence answering bKash payment walkthroughs, instant delivery guarantees, order status queries, and product catalog searches. Features game alias expansion (`gtav`, `rdr2`, `cod`, `vp`, `uc`), platform intent boosting (`Xbox`, `Steam`, `PSN`), and price-optimized sorting (`cheapest deal`) with sub-50ms execution.
 - **Zero-Interruption Invariant**: The merchant admin bot is **only alerted when a customer explicitly requests human assistance** (via `[👤 Talk to Human Agent]`, `/human`, `/agent`, `/support`, `/staff`). General customer care inquiries never ping or bother the merchant desk.
 - **Instant Order Tracking**: Accepts short IDs (e.g. `8f4b12`), 36-char UUIDs, or user email addresses to display live order status, verification stage, item breakdowns, and delivered digital codes.
-- **bKash Payment Assistant**: Step-by-step payment walkthrough for bKash Send Money to `01580382868`, explaining the dynamic 1.0% charge calculation and reference ID.
+- **bKash Payment Assistant**: Step-by-step payment walkthrough for bKash Send Money to `01XXXXXXXXX`, explaining the dynamic 1.0% charge calculation and reference ID.
 - **Multi-Turn Session Persistence**: Persists user interactions in the `customer_support_sessions` table with automated 20-message rolling memory.
 - **Self-Resume & Cancellation**: Customers can tap `[🤖 Resume with Retro Chan AI]` at any time to return to autonomous AI mode.
 - **Registered Menu Commands**: `/start`, `/track [id]`, `/faq`, `/help`, `/human`.
@@ -62,7 +62,7 @@ npx supabase functions deploy customer-bot --no-verify-jwt
 
 ---
 
-### 2. `telegram-webhook` — Merchant Admin Bot (`@Notifyretro_bot`)
+### 2. `telegram-webhook` — Merchant Admin Bot (`@your_admin_bot`)
 
 A private, role-gated back-office bot configured for instant smartphone order fulfillment, real-time merchant alerts, and customer support relay.
 
@@ -83,7 +83,7 @@ A private, role-gated back-office bot configured for instant smartphone order fu
   - `/help` — Full command reference manual
 - **Live Customer Support Commands**:
   - `/tickets` or `/support` — View open customer support requests requiring human assistance
-  - `/reply <chat_id> <message>` — Send a live message directly to a customer on `@retrochanbot`
+  - `/reply <chat_id> <message>` — Send a live message directly to a customer on `@your_support_bot`
   - `/resolve <chat_id>` — Mark customer support ticket as resolved and return session to AI
 - **Inline Keyboards**: One-touch `Verify`, `Cancel`, `Inspect`, `Reply`, and `Resolve` buttons directly under notifications.
 
@@ -136,16 +136,16 @@ npx supabase functions deploy create-checkout-session --no-verify-jwt
 
 ## 🤝 Bidirectional Live Support Relay Sequence
 
-When a customer explicitly requests human assistance in `@retrochanbot`, the two bots orchestrate a live relay:
+When a customer explicitly requests human assistance in `@your_support_bot`, the two bots orchestrate a live relay:
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor C as Customer (@retrochanbot)
+    actor C as Customer (@your_support_bot)
     participant CB as customer-bot (Edge Function)
     participant DB as PostgreSQL (customer_support_sessions)
     participant AB as telegram-webhook (Edge Function)
-    actor M as Merchant Admin (@Notifyretro_bot)
+    actor M as Merchant Admin (@your_admin_bot)
 
     C->>CB: Taps [👤 Talk to Human Agent] or /human
     CB->>DB: Upsert session: state = 'escalated'
@@ -265,4 +265,3 @@ npx supabase secrets set TELEGRAM_BOT_TOKEN="xxx" ADMIN_CHAT_ID="xxx" CUSTOMER_B
 ## 📄 License
 
 Private & Proprietary — Developed for RetroHub E-Commerce. All rights reserved.  
-© 2026 RETROHUB — Engineered by **Abir Hossain**.

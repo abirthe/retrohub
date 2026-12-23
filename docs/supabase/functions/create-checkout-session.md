@@ -62,7 +62,7 @@ npx supabase secrets set STRIPE_SECRET_KEY="sk_live_..."
   ```json
   {
     "orderIds": ["f7b1c432-8e12-4c6e-8211-19db458ca201"],
-    "returnUrl": "https://www.retrohub.tech/payment/success"
+    "returnUrl": "https://your-store.example/payment/success"
   }
   ```
 
@@ -98,4 +98,3 @@ npx supabase secrets set STRIPE_SECRET_KEY="sk_live_..."
 ## 📄 License
 
 Private & Proprietary — Developed for RetroHub E-Commerce. All rights reserved.  
-© 2026 RETROHUB — Engineered by **Abir Hossain**.

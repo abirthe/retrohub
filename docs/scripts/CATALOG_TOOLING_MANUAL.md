@@ -154,7 +154,7 @@ Utilities for syncing catalog listings and prices with the Stripe dashboard for 
 | :-------------------- | :---------------------------------------------------------------------------------------------------- |
 | `apply-migration.cjs` | Node.js migration runner that executes versioned SQL scripts against PostgreSQL.                      |
 | `schema-setup.sql`    | Master SQL script containing table definitions, enums, triggers, RLS policies, and stored procedures. |
-| `products-seed.sql`   | Compiled SQL dump containing complete catalog inserts for fast database population.                   |
+| `products-seed.sql`   | The seller's own catalogue dump. Not included in sold copies.                                         |
 
 ```bash
 # Execute a specific migration file
@@ -220,4 +220,3 @@ SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
 ## 📄 License
 
 Private & Proprietary — Developed for RetroHub E-Commerce. All rights reserved.  
-© 2026 RETROHUB — Engineered by **Abir Hossain**.

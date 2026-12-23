@@ -1,6 +1,7 @@
 import { createRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
+import { STORE } from "@/config/store";
 
 // Auto-recover seamlessly if a new deployment replaces hashed chunks
 window.addEventListener("vite:preloadError", (event) => {
@@ -19,3 +20,6 @@ window.addEventListener("vite:preloadError", (event) => {
 });
 
 createRoot(document.getElementById("root")!).render(<App />);
+
+// The page title follows the store name set in the environment.
+document.title = `${STORE.name} - Game Keys & Top-ups`;

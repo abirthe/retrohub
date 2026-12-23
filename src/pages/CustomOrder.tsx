@@ -20,6 +20,7 @@ import {
 import { submitCustomOrder } from "@/lib/customOrderApi";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
+import { STORE } from "@/config/store";
 
 const ROTATING_WORDS = ["Order", "Game Key", "Support", "Subscription"];
 const POPULAR_PLATFORMS = [
@@ -168,7 +169,7 @@ const CustomOrder = () => {
           </Button>
 
           <a
-            href="https://t.me/retrochanbot"
+            href={STORE.supportTelegramUrl || "/orders"}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-xs text-cyan-400 hover:text-cyan-300 font-medium transition-colors bg-cyan-500/10 hover:bg-cyan-500/20 px-3 py-1.5 rounded-lg border border-cyan-500/20"

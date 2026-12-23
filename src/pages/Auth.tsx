@@ -11,6 +11,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import ShopHeader from "@/components/layout/ShopHeader";
 import { Gamepad2, Loader2, ShieldCheck, Zap, KeyRound } from "lucide-react";
+import { STORE } from "@/config/store";
 
 /** Only allow same-origin relative paths to prevent open-redirect attacks. */
 const sanitiseReturnTo = (url: string | null | undefined): string => {
@@ -55,7 +56,7 @@ const Auth = () => {
       const message =
         error instanceof Error ? error.message : "Google sign in failed";
       toast({
-        title: "Google Sign In Failed",
+        title: "Google sign-in failed",
         description: message,
         variant: "destructive",
       });
@@ -93,7 +94,7 @@ const Auth = () => {
             <h1 className="font-display text-3xl font-bold tracking-tight text-white">
               Welcome to{" "}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
-                RETROHUB
+                {STORE.name}
               </span>
             </h1>
             <p className="text-muted-foreground text-sm">
@@ -184,8 +185,7 @@ const Auth = () => {
             </span>
             <br />
             <span>
-              © 2026 RETROHUB. Dev by{" "}
-              <span className="text-primary font-semibold">ABIR HOSSAIN</span>
+              © {new Date().getFullYear()} {STORE.legalName}
             </span>
           </p>
         </div>
