@@ -30,7 +30,7 @@ This log records major non-obvious engineering decisions and rationale to preser
 
 ---
 
-## ADR-004: Cloudflare Workers SPA Routing & Asset Caching
+## ADR-004: Cloudflare Workers SPA Routing & Asset Caching (superseded by ADR-006)
 * **Date:** 2026-10-09
 * **Context:** RetroHub is deployed on Cloudflare Workers using static asset bindings. Direct browser navigation to client routes (e.g., `/orders`, `/checkout`, `/admin`) required seamless SPA fallbacks.
 * **Decision:** Configured `worker.js` with sliding-window client IP rate limiting (150 req/60s), asset serving via `env.ASSETS`, non-extension pathname rewriting to `/index.html`, and granular HTTP caching headers (`immutable` for hashed assets, `must-revalidate` for HTML).
@@ -46,3 +46,9 @@ This log records major non-obvious engineering decisions and rationale to preser
   - Added [supabase/migrations/20261009000000_upgrade_product_search_scoring.sql](file:///d:/retrohub/supabase/migrations/20261009000000_upgrade_product_search_scoring.sql).
   - Updated `@/lib/productApi.ts` to preserve RPC relevance ranks across storefront pagination and filters.
 * **Impact:** High-precision search across the storefront and both Telegram bots (`@your_support_bot`, `@your_admin_bot`); in-stock items always rank above out-of-stock items on equal relevance.
+
+## ADR-006: Vercel is the only deploy target (2026-12-25)
+
+**Decision:** The Store deploys to Vercel only. `worker.js`, `wrangler.json`, `.assetsignore`, the GitHub Pages workflow and the Cloudflare SPA-fallback build plugin are removed. This supersedes ADR-004.
+**Why:** The live store (shop.retrohub.tech) is served by Vercel; the other deploy paths were unused, untested and confused contributors.
+**Consequences:** The Worker's per-instance rate limiter (150 req/60 s) is gone; use Vercel WAF rate limiting for the same protection. SPA fallback and cache headers live in vercel.json.

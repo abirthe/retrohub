@@ -26,4 +26,11 @@ export default tseslint.config(
       "@typescript-eslint/no-unused-vars": "off",
     },
   },
+  {
+    // shadcn/ui primitives export their variants next to the component, and each context
+    // exports its hook next to its provider. Both are deliberate; the rule only affects
+    // hot reload in development.
+    files: ["src/components/ui/**/*.tsx", "src/contexts/**/*.tsx"],
+    rules: { "react-refresh/only-export-components": "off" },
+  },
 );

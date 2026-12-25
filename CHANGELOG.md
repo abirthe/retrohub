@@ -9,6 +9,26 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) — Versions fo
 
 ### Added
 
+- Security workflow: gitleaks secret scan of the full git history and a dependency audit at high severity, on every push, pull request and weekly.
+- Dependabot: grouped weekly minor and patch updates.
+- `docs/RUNBOOK.md` (deploy, rollback, restore, key rotation, provider outage, incident) and `docs/SECURITY.md` (OWASP ASVS 5.0 level 1 checklist).
+- Release workflow: a `v*.*.*` tag runs the full gate and attaches the buyer zip and its SHA-256 to a GitHub release.
+- Nightly encrypted database backup workflow (`backup.yml`), kept 30 days.
+- `scripts/README.md`; Stripe scripts moved to `scripts/stripe/`.
+
+### Changed
+
+- Security headers now apply to every path, not only `/index.html`, so SPA routes get the CSP too. CSP drops `'unsafe-eval'` and `'unsafe-inline'` for scripts and adds Stripe frame, HSTS, COOP and Permissions-Policy.
+- Build tooling: Vite 8, Vitest 5, React SWC plugin 4, React Router 7. Lint now fails on any warning.
+- Packager writes real zip files on Linux (CI) as well as Windows.
+
+### Removed
+
+- Cloudflare Workers and GitHub Pages deploy paths (`worker.js`, `wrangler.json`, `.assetsignore`, `deploy-pages.yml`, the SPA-fallback build plugin) and the unused Supabase CLI downloader. Vercel is the only deploy target (ADR-006).
+
+
+### Added
+
 - **Xbox Game Accounts for Rent Category (`rent`)**:
   - Full support for console account rentals under the **Rent** category with dedicated emerald glow styling and `KeyRound` iconography.
   - Initial catalog seeded with **6 Xbox Game Accounts** (including 15-day and 30-day rental tiers for Accounts 1 & 2, 30-day tiers for Accounts 3–6, including the 14-game pack and 44-game Ultimate Vault).
