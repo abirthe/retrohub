@@ -1,9 +1,9 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
-import fs from "fs";
 
-// https://vitejs.dev/config/
+// https://vite.dev/config/
+// Deployed on Vercel only: SPA fallback and cache headers live in vercel.json (docs/DECISIONS.md).
 export default defineConfig({
   server: {
     host: "::",
@@ -17,35 +17,10 @@ export default defineConfig({
   },
   plugins: [
     react(),
-    {
-      name: "cloudflare-spa-fallback",
-      closeBundle() {
-        const distDir = path.resolve(__dirname, "dist");
-        if (!fs.existsSync(distDir)) {
-          fs.mkdirSync(distDir, { recursive: true });
-        }
-        // 1. Copy index.html to 200.html (Cloudflare Pages/Workers) and 404.html (GitHub Pages)
-        const indexPath = path.resolve(distDir, "index.html");
-        const fallback200 = path.resolve(distDir, "200.html");
-        const fallback404 = path.resolve(distDir, "404.html");
-        if (fs.existsSync(indexPath)) {
-          fs.copyFileSync(indexPath, fallback200);
-          fs.copyFileSync(indexPath, fallback404);
-        }
-        // 2. Guarantee that NO _redirects file exists anywhere in dist or public
-        const redirectsPath = path.resolve(distDir, "_redirects");
-        if (fs.existsSync(redirectsPath)) {
-          fs.unlinkSync(redirectsPath);
-        }
-        // 3. Write .assetsignore to dist so Cloudflare Wrangler never uploads _redirects
-        const assetsIgnorePath = path.resolve(distDir, ".assetsignore");
-        fs.writeFileSync(assetsIgnorePath, "_redirects\n_headers\n");
-      },
-    },
   ],
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
   build: {

@@ -43,8 +43,8 @@ scripts/
 ├── maintenance/                # Catalog deduplication, orphan cleaners & stock auditors
 ├── pricing/                    # Market price scrapers, competitor matching & price increases
 ├── seeding/                    # Automated catalog seeders (games, gift cards, subs, top-ups)
-├── sync_stripe.mjs             # Synchronizes Supabase catalog products & USD prices to Stripe
-└── cleanup_stripe_prices.mjs   # Deactivates obsolete and duplicate Stripe price objects
+├── stripe/sync.mjs             # Synchronizes Supabase catalog products & USD prices to Stripe
+└── stripe/cleanup_prices.mjs   # Deactivates obsolete and duplicate Stripe price objects
 ```
 
 ---
@@ -143,8 +143,8 @@ Utilities for syncing catalog listings and prices with the Stripe dashboard for 
 
 | Script                     | Purpose                                                                                                                                    | Usage                                    |
 | :------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------- |
-| `sync_stripe.mjs`          | Queries active products from Supabase, registers missing items in Stripe Products, and sets default prices in USD (converted at 120 BDT/USD). | `node scripts/sync_stripe.mjs`          |
-| `cleanup_stripe_prices.mjs`| Audits Stripe account prices and archives redundant or outdated price tiers.                                                              | `node scripts/cleanup_stripe_prices.mjs` |
+| `stripe/sync.mjs`          | Queries active products from Supabase, registers missing items in Stripe Products, and sets default prices in USD (converted at 120 BDT/USD). | `node scripts/stripe/sync.mjs`          |
+| `stripe/cleanup_prices.mjs`| Audits Stripe account prices and archives redundant or outdated price tiers.                                                              | `node scripts/stripe/cleanup_prices.mjs` |
 
 ---
 

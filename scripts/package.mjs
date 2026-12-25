@@ -17,7 +17,7 @@ if (!/^https:\/\/[^/]+\/api\/seat$/.test(seatUrl)) {
   console.error(`Give the seat server's address: npm run package -- --seat-url https://YOUR-SALES-SITE/api/seat`);
   process.exit(1);
 }
-const LEAVE_OUT = [/^sales\//, /^docs\/(PAYMENT|DECISIONS)/, /^scripts\/package\.mjs$/, /^\.github\//, /^LICENSE$/, /^CHANGELOG\.md$/,
+const LEAVE_OUT = [/^sales\//, /^docs\/(PAYMENT|DECISIONS|RUNBOOK)/, /^scripts\/package\.mjs$/, /^\.github\//, /^LICENSE$/, /^CHANGELOG\.md$/,
   // Third-party product artwork and the scripts that scrape prices or strip watermarks stay with the seller.
   /^public\/images\/[^/]+\//, /^public\/images\/[^/]*\.webp$/, /^scripts\/(pricing|images)\//,
   // The seller's own catalogue (cost prices, hot-linked artwork) is not part of the product.
@@ -69,6 +69,10 @@ if (leaks.length) {
 const zip = path.join(ROOT, "dist-zip", `${NAME}-${version}.zip`);
 await mkdir(path.dirname(zip), { recursive: true });
 await rm(zip, { force: true });
-const tar = process.platform === "win32" ? path.join(process.env.SystemRoot || "C:\\Windows", "System32", "tar.exe") : "tar";
-execFileSync(tar, ["-a", "-c", "-f", zip, "-C", out, NAME], { stdio: "inherit" });
+// Windows' own tar writes zip files; elsewhere (CI runners) use Info-ZIP, since GNU tar cannot.
+if (process.platform === "win32") {
+  execFileSync(path.join(process.env.SystemRoot || "C:\\Windows", "System32", "tar.exe"), ["-a", "-c", "-f", zip, "-C", out, NAME], { stdio: "inherit" });
+} else {
+  execFileSync("zip", ["-r", "-q", "-X", zip, NAME], { cwd: out, stdio: "inherit" });
+}
 console.log(`Built ${path.relative(ROOT, zip)}: ${files.length} files, licence check on (${seatUrl}).`);

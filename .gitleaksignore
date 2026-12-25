@@ -1,0 +1,27 @@
+# Reviewed gitleaks findings (2026-12-25). Each line is one historic finding, accepted for the
+# reason above it. A new secret, or this value in a new commit, still fails the scan.
+
+# Supabase URL, project id and publishable key only (public by design); file since removed
+4e84c4bb83ff6442096927e8f5cb176b072c2ed9:.env:jwt:2
+dd5b4b360029b3cbc969354c61c2989e4e2914cc:.env:generic-api-key:2
+
+# Supabase anon/publishable key in a workflow: public by design
+0b66622963b9d91f014dda51e12aff0bfc2e9386:.github/workflows/pending-orders-reminder.yml:generic-api-key:17
+deeb42fa9595448cd4e1bfc5aa1a8e0edee193b6:.github/workflows/deploy-pages.yml:generic-api-key:41
+deeb42fa9595448cd4e1bfc5aa1a8e0edee193b6:.github/workflows/deploy-pages.yml:generic-api-key:42
+
+# Supabase publishable key: public by design, ships in the browser bundle
+18f764f5fdd977b9cc919cf8c1668cdbb381198d:src/integrations/supabase/client.ts:generic-api-key:6
+610e18127fb12cbb77deea9788cc243a41dcfcd5:src/integrations/supabase/client.ts:generic-api-key:10
+
+# documentation example request
+110c3b14a3d0c208d434e3302424511709480b51:docs/PAYMENT-AND-LICENCE-SYSTEM.md:generic-api-key:69
+
+# test fixture (placeholder value)
+110c3b14a3d0c208d434e3302424511709480b51:scripts/licence-check.test.mjs:generic-api-key:5
+
+# third-party skill documentation example
+de479b58b88aae1684c887f9719350fcc5c9a0e0:.agents/skills/cloudflare/references/argo-smart-routing/README.md:curl-auth-header:13
+de479b58b88aae1684c887f9719350fcc5c9a0e0:.agents/skills/cloudflare/references/argo-smart-routing/api.md:curl-auth-header:27
+de479b58b88aae1684c887f9719350fcc5c9a0e0:.agents/skills/cloudflare/references/argo-smart-routing/api.md:curl-auth-header:84
+de479b58b88aae1684c887f9719350fcc5c9a0e0:.agents/skills/workers-best-practices/references/configuration.md:generic-api-key:82

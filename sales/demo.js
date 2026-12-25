@@ -74,12 +74,14 @@ function renderItems() {
   $("items").replaceChildren(...ITEMS.map((it) => {
     const li = document.createElement("li");
     const btn = document.createElement("button"); btn.type = "button";
-    btn.setAttribute("aria-label", `Buy ${it.name}, ${it.detail}, ${taka(it.price)}`);
+    // The accessible name comes from the visible text, so voice control ("click PC game key")
+    // works; hidden words only add the verb and pauses (WCAG 2.5.3, Label in Name).
+    const sr = (t) => { const s = document.createElement("span"); s.className = "sr-only"; s.textContent = t; return s; };
     const art = document.createElement("span"); art.className = "art"; art.setAttribute("aria-hidden", "true");
     const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = it.name;
     const dt = document.createElement("span"); dt.className = "dt"; dt.textContent = it.detail;
     const pr = document.createElement("span"); pr.className = "pr"; pr.textContent = taka(it.price);
-    btn.append(art, nm, dt, pr);
+    btn.append(art, sr("Buy "), nm, sr(", "), dt, sr(", "), pr);
     btn.addEventListener("click", () => {
       chosen = it; $("cart-count").textContent = "1"; bill();
       $("trx").value = ""; $("trx-err").textContent = "";

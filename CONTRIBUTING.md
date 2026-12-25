@@ -12,7 +12,6 @@ npm install
 
 # 2. Copy environment files
 cp .env.example .env
-cp wrangler.json.example wrangler.json
 
 # 3. Fill in your own Supabase + Cloudflare + Telegram credentials in .env
 
@@ -91,9 +90,8 @@ retrohub/
 │   ├── functions/         # Edge Functions (Telegram webhook)
 │   └── migrations/        # Versioned SQL migrations (timestamp prefix)
 ├── docs/                  # Architecture docs
-├── scripts/               # Utility PowerShell + Node scripts
-├── worker.js              # Cloudflare Worker edge router
-└── wrangler.json          # Cloudflare Workers config
+├── scripts/               # One-off Node scripts by area (see scripts/README.md)
+└── vercel.json            # Deploy target: headers, SPA fallback, caching
 ```
 
 ---
