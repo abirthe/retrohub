@@ -18,6 +18,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) — Versions fo
 
 ### Changed
 
+- Sales page demo: product buttons take their accessible name from their visible text (WCAG 2.5.3), so voice control can select them.
 - Security headers now apply to every path, not only `/index.html`, so SPA routes get the CSP too. CSP drops `'unsafe-eval'` and `'unsafe-inline'` for scripts and adds Stripe frame, HSTS, COOP and Permissions-Policy.
 - Build tooling: Vite 8, Vitest 5, React SWC plugin 4, React Router 7. Lint now fails on any warning.
 - Packager writes real zip files on Linux (CI) as well as Windows.
